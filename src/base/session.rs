@@ -25,7 +25,9 @@ pub const LEGY_BACKUP_HOST: &str = "legy-backup.line-apps.com";
 /// at the exception `code` and `reason` (see [`LogoutReason::from_error`]).
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum LogoutReason {
-    /// `TalkException.code = NOT_AUTHORIZED_DEVICE` (in the IDL).
+    /// `TalkException.code = NOT_AUTHORIZED_DEVICE` (in the IDL), from a
+    /// session endpoint ([`is_session_path`](crate::request::is_session_path)),
+    /// or as the `reason` of any error.
     NotAuthorizedDevice,
     AuthenticationDivestedByOtherDevice,
     Expired,
@@ -105,22 +107,25 @@ impl LogoutReason {
         let Error::Request { data, path, .. } = e else {
             return None;
         };
-        let specific = [data["code"].as_str(), data["reason"].as_str()]
-            .into_iter()
-            .flatten()
-            .find_map(|name| {
-                Self::from_name(name).filter(|r| {
-                    matches!(
-                        r,
-                        LogoutReason::NotAuthorizedDevice
-                            | LogoutReason::AuthenticationDivestedByOtherDevice
-                            | LogoutReason::V3TokenClientLoggedOut
-                            | LogoutReason::DeviceLose
-                            | LogoutReason::IdentifyModified
-                            | LogoutReason::DeletedAccount
-                    )
-                })
-            });
+        let parse = |field: &str| {
+            Self::from_name(data[field].as_str()?).filter(|r| {
+                matches!(
+                    r,
+                    LogoutReason::NotAuthorizedDevice
+                        | LogoutReason::AuthenticationDivestedByOtherDevice
+                        | LogoutReason::V3TokenClientLoggedOut
+                        | LogoutReason::DeviceLose
+                        | LogoutReason::IdentifyModified
+                        | LogoutReason::DeletedAccount
+                )
+            })
+        };
+        // A bare NOT_AUTHORIZED_DEVICE ends the session only from a session
+        // endpoint; see `is_session_path`.
+        let code = parse("code").filter(|r| {
+            *r != LogoutReason::NotAuthorizedDevice || crate::request::is_session_path(path)
+        });
+        let specific = code.or_else(|| parse("reason"));
         if specific.is_some() || !secondary {
             return specific;
         }
@@ -276,6 +281,50 @@ mod tests {
             LogoutReason::from_name("DEVICE_LOSE").unwrap().to_string(),
             "DEVICE_LOSE"
         );
+    }
+
+    #[test]
+    fn not_authorized_device_ends_the_session_only_from_session_endpoints() {
+        let at = |path: &str, data| Error::Request {
+            method: "m".into(),
+            path: path.into(),
+            data,
+        };
+        // RelationService refuses one call; the session goes on.
+        let relation = at("/RE4", crate::tv!({"code": "NOT_AUTHORIZED_DEVICE"}));
+        assert_eq!(LogoutReason::from_error_for(&relation, true), None);
+        assert_eq!(LogoutReason::from_error_for(&relation, false), None);
+        // A logout reason ends it from any service.
+        let logged_out = at(
+            "/RE4",
+            crate::tv!({"code": "NOT_AUTHORIZED_DEVICE", "reason": "V3_TOKEN_CLIENT_LOGGED_OUT"}),
+        );
+        assert_eq!(
+            LogoutReason::from_error_for(&logged_out, true),
+            Some(LogoutReason::V3TokenClientLoggedOut)
+        );
+        // Session endpoints still end it, with or without a reason.
+        for path in [
+            "/S4",
+            "/SYNC4",
+            "/PUSH/1/subs",
+            "/CA5",
+            "/ECA5",
+            "/AS4",
+            "/RS4",
+        ] {
+            let bare = at(path, crate::tv!({"code": "NOT_AUTHORIZED_DEVICE"}));
+            assert_eq!(
+                LogoutReason::from_error_for(&bare, true),
+                Some(LogoutReason::NotAuthorizedDevice),
+                "{path}"
+            );
+        }
+        let talk = at(
+            "/S4",
+            crate::tv!({"code": "NOT_AUTHORIZED_DEVICE", "reason": "V3_TOKEN_CLIENT_LOGGED_OUT"}),
+        );
+        assert!(LogoutReason::from_error_for(&talk, true).is_some());
     }
 
     #[test]

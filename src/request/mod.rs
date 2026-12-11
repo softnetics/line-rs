@@ -81,6 +81,20 @@ pub fn exception_type(path: &str) -> &'static str {
     }
 }
 
+/// Whether `path` belongs to the session itself: TalkService (`/S4`, its
+/// sync over HTTP or LEGY push, and its compact message endpoints) or
+/// AuthService (`/AS4`, and `/RS4` for `logoutZ`). A bare
+/// `NOT_AUTHORIZED_DEVICE` ends the session only when one of these answers
+/// it. Other services, such as RelationService (`/RE4`), answer it to
+/// refuse one call; if the session did end, the next TalkService call says
+/// so.
+pub fn is_session_path(path: &str) -> bool {
+    matches!(
+        path,
+        "/S4" | "/SYNC4" | "/PUSH/1/subs" | "/CA5" | "/ECA5" | "/AS4" | "/RS4"
+    )
+}
+
 /// Raw HTTP response (after LEGY decryption when used).
 #[derive(Debug)]
 pub struct RawResponse {

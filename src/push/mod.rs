@@ -356,4 +356,26 @@ mod tests {
             Err(mpsc::error::TryRecvError::Disconnected)
         ));
     }
+
+    #[tokio::test]
+    async fn not_authorized_device_on_a_push_sync_ends_the_session() {
+        let c = BaseClient::builder(crate::device::Device::DesktopMac)
+            .storage(crate::storage::MemoryStorage::new())
+            .build()
+            .unwrap();
+        c.set_auth_token(Some("T".into()));
+        let at = |path: &str| Error::Request {
+            method: "m".into(),
+            path: path.into(),
+            data: tv!({"code": "NOT_AUTHORIZED_DEVICE"}),
+        };
+        assert!(!PushHost::recover_sync_error(&c, &at("/RE4"), None).await);
+        assert_eq!(c.kicked_out(), None);
+        assert!(!PushHost::recover_sync_error(&c, &at("/PUSH/1/subs"), None).await);
+        assert_eq!(
+            c.kicked_out(),
+            Some(crate::base::LogoutReason::NotAuthorizedDevice)
+        );
+        assert!(c.is_disabled());
+    }
 }
