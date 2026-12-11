@@ -304,7 +304,15 @@ mod tests {
             Some(LogoutReason::V3TokenClientLoggedOut)
         );
         // Session endpoints still end it, with or without a reason.
-        for path in ["/S4", "/SYNC4", "/CA5", "/ECA5", "/AS4", "/RS4"] {
+        for path in [
+            "/S4",
+            "/SYNC4",
+            "/PUSH/1/subs",
+            "/CA5",
+            "/ECA5",
+            "/AS4",
+            "/RS4",
+        ] {
             let bare = at(path, crate::tv!({"code": "NOT_AUTHORIZED_DEVICE"}));
             assert_eq!(
                 LogoutReason::from_error_for(&bare, true),
