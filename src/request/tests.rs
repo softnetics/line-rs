@@ -469,6 +469,36 @@ async fn kicked_out_session_stops_the_client() {
 }
 
 #[tokio::test]
+async fn not_authorized_device_from_relation_keeps_the_session() {
+    // TalkException { code: NOT_AUTHORIZED_DEVICE (8) } with no reason,
+    // from RelationService, then a working TalkService call.
+    let (endpoint, seen) = serve(vec![
+        reply(
+            "findContactBySearchIdOrTicketV3",
+            vec![(1, TValue::Struct(vec![(1, TValue::I32(8))]))],
+        ),
+        profile_reply(),
+    ])
+    .await;
+    let c = client(&endpoint, Arc::new(MemoryStorage::new()));
+    let mut events = c.subscribe();
+    let err = c
+        .relation()
+        .find_contact_by_search_id_or_ticket_v3("@someone")
+        .await
+        .unwrap_err();
+    assert_eq!(err.code(), Some("NOT_AUTHORIZED_DEVICE"));
+    assert!(!err.is_auth_dead());
+    assert_eq!(c.kicked_out(), None);
+    assert!(!c.is_disabled());
+    assert_eq!(c.auth_token().as_deref(), Some("OLD"));
+    assert!(events.try_recv().is_err());
+
+    get_profile(&c).await.unwrap();
+    assert_eq!(seen.lock().unwrap().len(), 2);
+}
+
+#[tokio::test]
 async fn authentication_failed_ends_a_secondary_session() {
     // TalkException { code: AUTHENTICATION_FAILED (1) }
     let (endpoint, _seen) = serve(vec![reply(
