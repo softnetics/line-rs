@@ -17,6 +17,8 @@ struct Seen {
     access: Option<String>,
     /// Thrift method name of the request body.
     method: String,
+    /// The request body.
+    body: Vec<u8>,
 }
 
 struct Reply {
@@ -96,6 +98,7 @@ async fn serve_with(
                 path,
                 access: header("x-line-access"),
                 method,
+                body: buf[head_end..].to_vec(),
             };
             log.lock().unwrap().push(request.clone());
             let r = answer(&request);
@@ -466,6 +469,49 @@ async fn kicked_out_session_stops_the_client() {
     let err = get_profile(&c).await.unwrap_err();
     assert!(err.to_string().starts_with("LoggedOut:"), "{err}");
     assert_eq!(seen.lock().unwrap().len(), 1);
+}
+
+#[tokio::test]
+async fn an_at_link_to_a_personal_line_id_is_looked_up_without_the_at() {
+    use crate::link::{LineLink, ProfileRef};
+    // NOT_FOUND for `@someone`, then the profile for `someone`.
+    let (endpoint, seen) = serve(vec![
+        reply(
+            "findContactBySearchIdOrTicketV3",
+            vec![(1, TValue::Struct(vec![(1, TValue::I32(8))]))],
+        ),
+        reply(
+            "findContactBySearchIdOrTicketV3",
+            vec![(0, TValue::Struct(vec![(1, TValue::string("u1"))]))],
+        ),
+    ])
+    .await;
+    let c = client(&endpoint, Arc::new(MemoryStorage::new()));
+    let got = c
+        .resolve_link(&LineLink::Profile(ProfileRef::OfficialAccount(
+            "@SomeOne".into(),
+        )))
+        .await
+        .unwrap();
+    assert_eq!(got["targetUserMid"].as_str(), Some("u1"));
+    let search_ids: Vec<String> = seen
+        .lock()
+        .unwrap()
+        .iter()
+        .map(|s| {
+            let msg = thrift::read_message(&s.body, Protocol::Compact).unwrap();
+            let id = msg
+                .body
+                .field(1)
+                .and_then(|r| r.field(1))
+                .and_then(|i| i.field(1));
+            match id {
+                Some(TValue::Binary(b)) => String::from_utf8(b.clone()).unwrap(),
+                other => panic!("{other:?}"),
+            }
+        })
+        .collect();
+    assert_eq!(search_ids, ["@someone", "someone"]);
 }
 
 #[tokio::test]

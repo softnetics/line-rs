@@ -144,44 +144,52 @@ impl User {
         self.client.send_compact_message(self.mid(), text).await
     }
 
-    async fn update_setting(&self, flag: &str, value: &str) -> Result<()> {
+    /// Set (`Some`) or clear (`None`) the display-name override
+    /// (`updateUserFriendOverridenName`).
+    pub async fn rename(&self, display_name_override: Option<&str>) -> Result<()> {
+        self.client
+            .base
+            .relation()
+            .update_friend_overridden_name(self.mid(), display_name_override.unwrap_or(""))
+            .await?;
+        Ok(())
+    }
+
+    /// Mark or unmark this friend as a favorite (`updateFriendFavorite`).
+    pub async fn set_favorite(&self, favorite: bool) -> Result<()> {
+        self.client
+            .base
+            .relation()
+            .update_friend_favorite(self.mid(), favorite)
+            .await?;
+        Ok(())
+    }
+
+    /// The legacy `updateContactSetting` mute, no longer used by LINE's
+    /// clients; see [`set_muted`](Self::set_muted).
+    pub async fn set_notification_disabled(&self, disabled: bool) -> Result<()> {
         let seq = self.client.base.get_reqseq("talk").await?;
         self.client
             .base
             .talk()
             .call(
                 "updateContactSetting",
-                tv!({"reqSeq": seq, "mid": self.mid(), "flag": flag, "value": value}),
+                tv!({"reqSeq": seq, "mid": self.mid(),
+                    "flag": "CONTACT_SETTING_NOTIFICATION_DISABLE", "value": bool_str(disabled)}),
             )
             .await?;
         Ok(())
     }
 
-    /// Set (`Some`) or clear (`None`) the display-name override.
-    pub async fn rename(&self, display_name_override: Option<&str>) -> Result<()> {
-        self.update_setting(
-            "CONTACT_SETTING_DISPLAY_NAME_OVERRIDE",
-            display_name_override.unwrap_or(""),
-        )
-        .await
-    }
-
-    pub async fn set_favorite(&self, favorite: bool) -> Result<()> {
-        self.update_setting("CONTACT_SETTING_FAVORITE", bool_str(favorite))
-            .await
-    }
-
-    /// The legacy `updateContactSetting` mute, no longer used by LINE's
-    /// clients; see [`set_muted`](Self::set_muted).
-    pub async fn set_notification_disabled(&self, disabled: bool) -> Result<()> {
-        self.update_setting("CONTACT_SETTING_NOTIFICATION_DISABLE", bool_str(disabled))
-            .await
-    }
-
-    /// Hide this contact from the friend list.
+    /// Hide this friend from the friend list, or show it again
+    /// (`updateFriendHidden`).
     pub async fn set_hidden(&self, hidden: bool) -> Result<()> {
-        self.update_setting("CONTACT_SETTING_CONTACT_HIDE", bool_str(hidden))
-            .await
+        self.client
+            .base
+            .relation()
+            .update_friend_hidden(self.mid(), hidden)
+            .await?;
+        Ok(())
     }
 }
 
