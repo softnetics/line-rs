@@ -138,6 +138,7 @@ rather than its text, which can change:
 | `is_server()` | HTTP 5xx, `INTERNAL_ERROR`, `SYSTEM_ERROR`, `SERVER_BUSY`, ... | Retry later |
 | `http_status()` | The status of a failed HTTP call (media, REST, push) | |
 | `error_code()` | The server's `TalkException` code as an `ErrorCode` | Match a specific case |
+| `rejection()` | RelationService (friends, blocks, `findContact…V3`) refused the call: a `RejectionReason` such as `NOT_FOUND`, `SELF_CONTACT` or `TOO_MANY_FRIENDS`, a message LINE wrote for the user, or a server failure | Tell the user why |
 
 ```rust
 use line_rs::ErrorCode;

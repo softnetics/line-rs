@@ -531,13 +531,51 @@ impl Error {
         }
     }
 
+    /// Why RelationService (`/RE4`: friends, blocks and the
+    /// `findContact…V3` lookups) refused the call, if it did. `None` for
+    /// its `TalkException`s, which [`error_code`](Self::error_code) reads,
+    /// and for every other service.
+    pub fn rejection(&self) -> Option<Rejection> {
+        let Error::Request { path, data, .. } = self else {
+            return None;
+        };
+        if path != RELATION_PATH || !data["code"].is_null() {
+            return None;
+        }
+        let hint = data["hint"].as_str().map(str::to_owned);
+        let reason = &data["rejectionReason"];
+        Some(if !reason.is_null() {
+            Rejection::Rejected {
+                reason: RejectionReason::from_value(reason),
+                hint,
+            }
+        } else if let Some(message) = data["message"].as_str() {
+            Rejection::Message {
+                message: message.to_owned(),
+                hint,
+            }
+        } else {
+            Rejection::ServerFailure { hint }
+        })
+    }
+
     /// Whether LINE refused because of too many requests: HTTP 429, gRPC
     /// `RESOURCE_EXHAUSTED`, or `EXCESSIVE_ACCESS`, `CONGESTION_CONTROL`,
     /// `EXCEED_DAILY_QUOTA`, `OUTGOING_FRIEND_REQUEST_QUOTA`,
     /// `OUTGOING_FRIEND_REQUEST_LIMIT` or `ABUSE_BLOCK` (blocked for
-    /// sending too much; it may last longer than a plain rate limit).
+    /// sending too much; it may last longer than a plain rate limit), or
+    /// RelationService's `TOO_MANY_REQUESTS` rejection.
     pub fn is_rate_limited(&self) -> bool {
         if self.http_status() == Some(429) || self.grpc_status() == Some(8) {
+            return true;
+        }
+        if matches!(
+            self.rejection(),
+            Some(Rejection::Rejected {
+                reason: RejectionReason::TooManyRequests,
+                ..
+            })
+        ) {
             return true;
         }
         matches!(
@@ -556,10 +594,12 @@ impl Error {
     /// Whether LINE's servers failed: HTTP 5xx, gRPC `INTERNAL` or
     /// `UNAVAILABLE`, or `DB_FAILED`, `SYSTEM_ERROR`, `INTERNAL_ERROR`,
     /// `MAINTENANCE_ERROR`, `TALK_PROXY_EXCEPTION`, `SERVER_BUSY` or
-    /// `EXTERNAL_SERVICE_NOT_AVAILABLE`. Trying again later may work.
+    /// `EXTERNAL_SERVICE_NOT_AVAILABLE`, or RelationService's
+    /// [`Rejection::ServerFailure`]. Trying again later may work.
     pub fn is_server(&self) -> bool {
         if self.http_status().is_some_and(|s| s >= 500)
             || matches!(self.grpc_status(), Some(13 | 14))
+            || matches!(self.rejection(), Some(Rejection::ServerFailure { .. }))
         {
             return true;
         }
@@ -633,6 +673,118 @@ impl Error {
     }
 }
 
+/// RelationService's path. Its calls fail with [`Rejection`]s as well as
+/// `TalkException`s.
+const RELATION_PATH: &str = "/RE4";
+
+/// Why RelationService refused a call. Get one with [`Error::rejection`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum Rejection {
+    /// `RejectedException`: refused for `reason`.
+    Rejected {
+        reason: RejectionReason,
+        hint: Option<String>,
+    },
+    /// `MessageDefinedRejectedException`: refused, with a message LINE
+    /// wrote for the user (only the `findContact…V3` lookups).
+    Message {
+        message: String,
+        hint: Option<String>,
+    },
+    /// `ServerFailureException`: the service failed. Trying again later
+    /// may work ([`Error::is_server`]).
+    ServerFailure { hint: Option<String> },
+}
+
+/// `RejectedException.rejectionReason`.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum RejectionReason {
+    /// `UNKNOWN` (0).
+    Unknown,
+    /// The target can't be added or looked up.
+    InvalidTargetUser,
+    /// The account must verify its age first.
+    AgeValidation,
+    /// The account has as many friends as it may.
+    TooManyFriends,
+    /// Too many calls; [`Error::is_rate_limited`].
+    TooManyRequests,
+    MalformedRequest,
+    TrackingMetaQrcodeFavored,
+    TrackingMetaUpgradeFavored,
+    /// Nobody has this ID or ticket.
+    NotFound,
+    /// The account may not use this feature now.
+    FeatureRestricted,
+    /// The lookup found the account itself.
+    SelfContact,
+    /// The call needs LINE Premium.
+    NotPremium,
+    /// A reason this crate doesn't know, as the server sent it (name, or
+    /// number as text).
+    Other(String),
+}
+
+impl RejectionReason {
+    const NAMES: [(i64, &'static str, RejectionReason); 12] = [
+        (0, "UNKNOWN", RejectionReason::Unknown),
+        (1, "INVALID_TARGET_USER", RejectionReason::InvalidTargetUser),
+        (2, "AGE_VALIDATION", RejectionReason::AgeValidation),
+        (3, "TOO_MANY_FRIENDS", RejectionReason::TooManyFriends),
+        (4, "TOO_MANY_REQUESTS", RejectionReason::TooManyRequests),
+        (5, "MALFORMED_REQUEST", RejectionReason::MalformedRequest),
+        (
+            6,
+            "TRACKING_META_QRCODE_FAVORED",
+            RejectionReason::TrackingMetaQrcodeFavored,
+        ),
+        (
+            7,
+            "TRACKING_META_UPGRADE_FAVORED",
+            RejectionReason::TrackingMetaUpgradeFavored,
+        ),
+        (8, "NOT_FOUND", RejectionReason::NotFound),
+        (9, "FEATURE_RESTRICTED", RejectionReason::FeatureRestricted),
+        (10, "SELF_CONTACT", RejectionReason::SelfContact),
+        (11, "NOT_PREMIUM", RejectionReason::NotPremium),
+    ];
+
+    /// The reason for its IDL name (`"NOT_FOUND"`) or number (`8`).
+    pub fn from_value(v: &Value) -> Self {
+        let known = Self::NAMES.iter().find(|(n, name, _)| match v {
+            Value::Int(i) => i == n,
+            v => v.as_str() == Some(*name),
+        });
+        match known {
+            Some((_, _, reason)) => reason.clone(),
+            None => RejectionReason::Other(match v {
+                Value::Int(i) => i.to_string(),
+                v => v.as_str().unwrap_or_default().to_string(),
+            }),
+        }
+    }
+
+    /// The IDL name, e.g. `NOT_FOUND`. For [`RejectionReason::Other`], what
+    /// the server sent.
+    pub fn name(&self) -> &str {
+        match self {
+            RejectionReason::Other(s) => s,
+            known => Self::NAMES
+                .iter()
+                .find(|(_, _, r)| r == known)
+                .map_or("", |(_, name, _)| name),
+        }
+    }
+}
+
+impl fmt::Display for RejectionReason {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.name())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -651,6 +803,67 @@ mod tests {
             path: path.into(),
             data,
         }
+    }
+
+    #[test]
+    fn relation_rejections() {
+        let at = |path: &str, data| Error::Request {
+            method: "findContactBySearchIdOrTicketV3".into(),
+            path: path.into(),
+            data,
+        };
+        let rejected = |reason| Rejection::Rejected { reason, hint: None };
+        for (data, want) in [
+            (
+                crate::tv!({"rejectionReason": "NOT_FOUND"}),
+                rejected(RejectionReason::NotFound),
+            ),
+            (
+                crate::tv!({"rejectionReason": 10}),
+                rejected(RejectionReason::SelfContact),
+            ),
+            (
+                crate::tv!({"rejectionReason": 42}),
+                rejected(RejectionReason::Other("42".into())),
+            ),
+            (
+                crate::tv!({"rejectionReason": "TOO_MANY_FRIENDS", "hint": "h"}),
+                Rejection::Rejected {
+                    reason: RejectionReason::TooManyFriends,
+                    hint: Some("h".into()),
+                },
+            ),
+            (
+                crate::tv!({"message": "Try again later."}),
+                Rejection::Message {
+                    message: "Try again later.".into(),
+                    hint: None,
+                },
+            ),
+            (
+                crate::tv!({"hint": "h"}),
+                Rejection::ServerFailure {
+                    hint: Some("h".into()),
+                },
+            ),
+            (crate::tv!({}), Rejection::ServerFailure { hint: None }),
+        ] {
+            assert_eq!(at("/RE4", data.clone()).rejection(), Some(want), "{data:?}");
+        }
+        // A TalkException from RelationService, and other services.
+        assert_eq!(
+            at("/RE4", crate::tv!({"code": "NOT_AUTHORIZED_DEVICE"})).rejection(),
+            None
+        );
+        assert_eq!(at("/S4", crate::tv!({"hint": "h"})).rejection(), None);
+        assert_eq!(Error::internal("x", "y").rejection(), None);
+
+        assert!(at("/RE4", crate::tv!({"rejectionReason": "TOO_MANY_REQUESTS"})).is_rate_limited());
+        assert!(!at("/RE4", crate::tv!({"rejectionReason": "NOT_FOUND"})).is_rate_limited());
+        assert!(at("/RE4", crate::tv!({"hint": "h"})).is_server());
+        assert!(!at("/RE4", crate::tv!({"message": "m"})).is_server());
+        assert_eq!(RejectionReason::SelfContact.to_string(), "SELF_CONTACT");
+        assert_eq!(RejectionReason::Other("42".into()).name(), "42");
     }
 
     #[test]
