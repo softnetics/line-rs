@@ -455,8 +455,8 @@ impl Client {
                 let raw = self.decrypt_or_keep(message).await;
                 self.emit(ClientEvent::Message(TalkMessage::new(self.clone(), raw)));
             }
-            // 158 = EDIT_MESSAGE (ours, from another device), 159 =
-            // NOTIFIED_EDIT_MESSAGE; not in the bundled IDL yet.
+            // EDIT_MESSAGE (158): ours, from another device. The numbers
+            // also match an operation decoded without the schema.
             "EDIT_MESSAGE" | "NOTIFIED_EDIT_MESSAGE" | "158" | "159" => {
                 let raw = self.decrypt_or_keep(message).await;
                 self.emit(ClientEvent::MessageEdit(TalkMessage::new(
