@@ -17,12 +17,12 @@ impl PrimaryAccountSmartSwitchRestoreService<'_> {
 
 // <generated pass-through>
 impl PrimaryAccountSmartSwitchRestoreService<'_> {
-    /// `checkEmailAssigned(authSessionId: string, accountIdentifier: AccountIdentifier)`.
+    /// `checkEmailAssigned(request: CheckEmailAssignedRequest)`.
     pub async fn check_email_assigned(&self, args: impl Into<Value>) -> Result<Value> {
         self.call("checkEmailAssigned", args).await
     }
 
-    /// `checkIfPasswordSetVerificationEmailVerified(authSessionId: string)`.
+    /// `checkIfPasswordSetVerificationEmailVerified(request: CheckIfPasswordSetVerificationEmailVerifiedRequest)`.
     pub async fn check_if_password_set_verification_email_verified(
         &self,
         args: impl Into<Value>,
@@ -31,17 +31,17 @@ impl PrimaryAccountSmartSwitchRestoreService<'_> {
             .await
     }
 
-    /// `getAcctVerifMethod(authSessionId: string, accountIdentifier: AccountIdentifier)`.
+    /// `getAcctVerifMethod(request: GetAcctVerifMethodRequest)`.
     pub async fn get_acct_verif_method(&self, args: impl Into<Value>) -> Result<Value> {
         self.call("getAcctVerifMethod", args).await
     }
 
-    /// `getCountryInfo(authSessionId: string, simCard: SimCard)`.
+    /// `getCountryInfo(request: GetCountryInfoRequest)`.
     pub async fn get_country_info(&self, args: impl Into<Value>) -> Result<Value> {
         self.call("getCountryInfo", args).await
     }
 
-    /// `getMaskedEmail(authSessionId: string, accountIdentifier: AccountIdentifier)`.
+    /// `getMaskedEmail(request: GetMaskedEmailRequest)`.
     pub async fn get_masked_email(&self, args: impl Into<Value>) -> Result<Value> {
         self.call("getMaskedEmail", args).await
     }
@@ -69,7 +69,7 @@ impl PrimaryAccountSmartSwitchRestoreService<'_> {
         self.call("getPhoneVerifMethodV2", args).await
     }
 
-    /// `requestToSendPasswordSetVerificationEmail` (args struct `requestToSendPasswordSetVerificationEmail_args`).
+    /// `requestToSendPasswordSetVerificationEmail(request: RequestToSendPasswordSetVerificationEmailRequest)`.
     pub async fn request_to_send_password_set_verification_email(
         &self,
         args: impl Into<Value>,

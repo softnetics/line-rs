@@ -776,6 +776,91 @@ async fn a_qr_login_session_error_is_read_as_a_qr_login_one() {
     assert_eq!(data["alertMessage"].as_str(), Some("try again later"));
 }
 
+/// Answer `method` once on `path` with `fields` and return the outcome.
+async fn answer_on(path: &str, method: &str, fields: Vec<(i16, TValue)>) -> Result<Value> {
+    let (endpoint, _seen) = serve(vec![reply(method, fields)]).await;
+    let c = client(&endpoint, Arc::new(MemoryStorage::new()));
+    c.request(vec![], method, RequestOptions::new(path, Protocol::Compact))
+        .await
+}
+
+#[tokio::test]
+async fn a_shared_method_is_read_with_its_own_services_result() {
+    // `{1: code, 2: text}`: field 2 is `alertMessage` in the passwordless
+    // registration's exception and `errorMessage` in the QR code
+    // migration's, which the plain `createSession_result` declares.
+    let exc = || {
+        vec![(
+            1,
+            TValue::Struct(vec![
+                (1, TValue::I32(1)),
+                (2, TValue::Binary(b"text".to_vec())),
+            ]),
+        )]
+    };
+    let own = answer_on("/ACCT/authfactor/pwless/v1", "createSession", exc())
+        .await
+        .unwrap_err();
+    let Error::Request { data, .. } = &own else {
+        panic!("{own:?}")
+    };
+    assert_eq!(data["alertMessage"].as_str(), Some("text"));
+    let plain = answer_on(
+        "/EXT/auth/feature-user/api/primary/mig/qr/prepare",
+        "createSession",
+        exc(),
+    )
+    .await
+    .unwrap_err();
+    let Error::Request { data, .. } = &plain else {
+        panic!("{plain:?}")
+    };
+    assert_eq!(data["errorMessage"].as_str(), Some("text"));
+
+    // EAP connect's `openSession` returns a struct; AuthService's a string.
+    let session = || vec![(0, TValue::Struct(vec![(1, TValue::Binary(b"s1".to_vec()))]))];
+    let eap = answer_on("/ACCT/authfactor/eap/v1", "openSession", session())
+        .await
+        .unwrap();
+    assert_eq!(eap["authSessionId"].as_str(), Some("s1"));
+}
+
+#[test]
+fn a_shared_method_is_sent_with_its_own_services_args() {
+    let s = Schema::line();
+    let args = |path| method_struct(s, path, "updateProfileAttributes", "args");
+    assert_eq!(args("/S4"), "updateProfileAttributes_args");
+    assert_eq!(
+        args("/PFS4"),
+        "MultiProfileService_updateProfileAttributes_args"
+    );
+    assert_eq!(
+        method_struct(s, "/acct/lgn/sq/v1", "verifyPinCode", "args"),
+        "SecondaryQrCodeLoginService_verifyPinCode_args"
+    );
+    assert_eq!(
+        method_struct(s, "/SQ1", "sendMessage", "result"),
+        "SquareService_sendMessage_result"
+    );
+    assert_eq!(
+        method_struct(s, "/S4", "sendMessage", "result"),
+        "sendMessage_result"
+    );
+    // The smart-switch restore service wraps its args in a request struct.
+    let restore = "/ext/auth/feature-guest/thrift/account/v1/restore/smart-switch";
+    let name = method_struct(s, restore, "checkEmailAssigned", "args");
+    assert_eq!(
+        name,
+        "PrimaryAccountSmartSwitchRestoreService_checkEmailAssigned_args"
+    );
+    let fields =
+        thrift::encode_struct(s, &name, &crate::tv!({"request": {"authSessionId": "a"}})).unwrap();
+    assert_eq!(
+        fields,
+        vec![(1, TValue::Struct(vec![(1, TValue::Binary(b"a".to_vec()))]))]
+    );
+}
+
 #[test]
 fn qr_login_errors_decode_with_their_own_codes() {
     use crate::thrift::{Schema, TValue, decode_struct};

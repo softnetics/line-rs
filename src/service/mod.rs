@@ -134,7 +134,12 @@ macro_rules! services {
             #[doc = concat!("`", $path, "`")]
             pub fn $acc(&self) -> $ty<'_> { $ty(Service::new(self, $path, Protocol::$proto)) }
         }
-    )*};
+    )*
+
+    /// Each service's path and name, as the IDL prefixes the methods only
+    /// that service defines that way (`<Service>_<method>_result`).
+    pub(crate) const SERVICE_PATHS: &[(&str, &str)] = &[$(($path, stringify!($ty))),*];
+    };
 }
 
 services! {

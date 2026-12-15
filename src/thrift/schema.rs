@@ -118,8 +118,9 @@ impl Schema {
         self.enums.get(name).map(Named::Enum)
     }
 
-    /// Parse Thrift IDL source. Later definitions with the same name replace
-    /// earlier ones (LINE's IDL contains a few duplicates).
+    /// Parse Thrift IDL source. A later definition with the same name
+    /// replaces an earlier one; the bundled IDL has none (see
+    /// `every_definition_has_one_name`).
     pub fn parse(src: &str) -> Result<Schema> {
         let tokens = tokenize(src);
         let mut p = Parser { tokens, pos: 0 };
@@ -340,6 +341,25 @@ fn parse_int(s: &str) -> Option<i32> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_definition_has_one_name() {
+        // A second definition would silently replace the first: a method
+        // several services share gets one `<Service>_<method>_*` each.
+        let mut seen = std::collections::HashSet::new();
+        let dups: Vec<&str> = LINE_THRIFT
+            .lines()
+            .filter_map(|l| {
+                let mut w = l.split_whitespace();
+                match w.next()? {
+                    "struct" | "exception" | "union" | "enum" => w.next(),
+                    _ => None,
+                }
+            })
+            .filter(|n| !seen.insert(*n))
+            .collect();
+        assert!(dups.is_empty(), "defined twice: {dups:?}");
+    }
 
     #[test]
     fn bundled_schema_parses() {

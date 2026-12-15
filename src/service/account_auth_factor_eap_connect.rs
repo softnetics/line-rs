@@ -18,7 +18,7 @@ impl AccountAuthFactorEapConnectService<'_> {
         self.call("disconnectEapAccount", args).await
     }
 
-    /// `openSession(request: OpenSessionRequest)`.
+    /// `openSession(request: {device, type})`.
     pub async fn open_session(&self, args: impl Into<Value>) -> Result<Value> {
         self.call("openSession", args).await
     }

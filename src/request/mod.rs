@@ -15,6 +15,39 @@ use crate::thrift::{self, Protocol, Schema, TValue, Value};
 
 const SQUARE_PATHS: [&str; 2] = ["/SQ1", "/SQLV1"];
 
+/// The service `path` belongs to, by the name the IDL prefixes its own
+/// variant of a shared method with.
+fn service_name(path: &str) -> Option<&'static str> {
+    let lower = path.to_ascii_lowercase();
+    if lower.ends_with("/lgn/sq/v1") {
+        return Some("SecondaryQrCodeLoginService");
+    }
+    if lower.ends_with("/lgn/secpwless/v1") {
+        return Some("SecondaryPwlessLoginService");
+    }
+    crate::service::SERVICE_PATHS
+        .iter()
+        .find(|(p, _)| p.eq_ignore_ascii_case(path))
+        .map(|(_, name)| *name)
+}
+
+/// The IDL struct for `method`'s `kind` (`"args"` or `"result"`) on `path`.
+///
+/// Several services define a method of the same name with their own args
+/// and exceptions (`createSession`, `openSession`, `getCountryInfo`, ...).
+/// The IDL names those variants `<Service>_<method>_<kind>`; the plain
+/// `<method>_<kind>` is for every other path.
+fn method_struct(schema: &Schema, path: &str, method: &str, kind: &str) -> String {
+    let square = SQUARE_PATHS.contains(&path).then_some("SquareService");
+    for service in [service_name(path), square].into_iter().flatten() {
+        let name = format!("{service}_{method}_{kind}");
+        if schema.get_struct(&name).is_some() {
+            return name;
+        }
+    }
+    format!("{method}_{kind}")
+}
+
 /// `AccessTokenRefreshService` path (never triggers a proactive refresh).
 pub const TOKEN_REFRESH_PATH: &str = "/EXT/auth/tokenrefresh/v1";
 
@@ -147,14 +180,7 @@ impl BaseClient {
         opts: RequestOptions<'_>,
     ) -> Result<Value> {
         let schema = Schema::line();
-        let square = SQUARE_PATHS.contains(&opts.path);
-        let prefixed = format!("SquareService_{method}_args");
-        let plain = format!("{method}_args");
-        let name = if square && schema.get_struct(&prefixed).is_some() {
-            prefixed
-        } else {
-            plain
-        };
+        let name = method_struct(schema, opts.path, method, "args");
         let fields = thrift::encode_struct(schema, &name, &args.into())?;
         self.request(fields, method, opts).await
     }
@@ -332,20 +358,12 @@ impl BaseClient {
         let success = msg.body.field(0);
         let exception = fields.iter().find(|(id, _)| *id != 0);
 
-        let result_def = {
-            let name = if msg.name.is_empty() {
-                method
-            } else {
-                &msg.name
-            };
-            let square = SQUARE_PATHS.contains(&opts.path);
-            let pre = format!("SquareService_{name}_result");
-            if square && schema.get_struct(&pre).is_some() {
-                pre
-            } else {
-                format!("{name}_result")
-            }
+        let name = if msg.name.is_empty() {
+            method
+        } else {
+            &msg.name
         };
+        let result_def = method_struct(schema, opts.path, name, "result");
 
         if let Some((fid, exc)) = exception {
             // A path with its own exception type (QR login, Square, ...)

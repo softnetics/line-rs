@@ -8,7 +8,7 @@ use crate::thrift::Value;
 
 // <generated pass-through>
 impl PwlessPrimaryRegistrationService<'_> {
-    /// `createSession(request: h80_C25643c)`.
+    /// `createSession(request: R70_a)`.
     pub async fn create_session(&self, args: impl Into<Value>) -> Result<Value> {
         self.call("createSession", args).await
     }

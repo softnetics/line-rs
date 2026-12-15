@@ -18,145 +18,6 @@ enum AccountMigrationPincodeType {
     NEED_ENFORCED_INPUT = 3;
 }
 
-enum AccountMigrationPincodeType {
-    NOT_APPLICABLE = 0;
-    NOT_SET = 1;
-    SET = 2;
-    NEED_ENFORCED_INPUT = 3;
-}
-
-enum ApplicationType {
-    IOS = 16;
-    IOS_RC = 17;
-    IOS_BETA = 18;
-    IOS_ALPHA = 19;
-    ANDROID = 32;
-    ANDROID_RC = 33;
-    ANDROID_BETA = 34;
-    ANDROID_ALPHA = 35;
-    WAP = 48;
-    WAP_RC = 49;
-    WAP_BETA = 50;
-    WAP_ALPHA = 51;
-    BOT = 64;
-    BOT_RC = 65;
-    BOT_BETA = 66;
-    BOT_ALPHA = 67;
-    WEB = 80;
-    WEB_RC = 81;
-    WEB_BETA = 82;
-    WEB_ALPHA = 83;
-    DESKTOPWIN = 96;
-    DESKTOPWIN_RC = 97;
-    DESKTOPWIN_BETA = 98;
-    DESKTOPWIN_ALPHA = 99;
-    DESKTOPMAC = 112;
-    DESKTOPMAC_RC = 113;
-    DESKTOPMAC_BETA = 114;
-    DESKTOPMAC_ALPHA = 115;
-    CHANNELGW = 128;
-    CHANNELGW_RC = 129;
-    CHANNELGW_BETA = 130;
-    CHANNELGW_ALPHA = 131;
-    CHANNELCP = 144;
-    CHANNELCP_RC = 145;
-    CHANNELCP_BETA = 146;
-    CHANNELCP_ALPHA = 147;
-    WINPHONE = 160;
-    WINPHONE_RC = 161;
-    WINPHONE_BETA = 162;
-    WINPHONE_ALPHA = 163;
-    BLACKBERRY = 176;
-    BLACKBERRY_RC = 177;
-    BLACKBERRY_BETA = 178;
-    BLACKBERRY_ALPHA = 179;
-    WINMETRO = 192;
-    WINMETRO_RC = 193;
-    WINMETRO_BETA = 194;
-    WINMETRO_ALPHA = 195;
-    S40 = 200;
-    S40_RC = 209;
-    S40_BETA = 210;
-    S40_ALPHA = 211;
-    CHRONO = 224;
-    CHRONO_RC = 225;
-    CHRONO_BETA = 226;
-    CHRONO_ALPHA = 227;
-    TIZEN = 256;
-    TIZEN_RC = 257;
-    TIZEN_BETA = 258;
-    TIZEN_ALPHA = 259;
-    VIRTUAL = 272;
-    FIREFOXOS = 288;
-    FIREFOXOS_RC = 289;
-    FIREFOXOS_BETA = 290;
-    FIREFOXOS_ALPHA = 291;
-    IOSIPAD = 304;
-    IOSIPAD_RC = 305;
-    IOSIPAD_BETA = 306;
-    IOSIPAD_ALPHA = 307;
-    BIZIOS = 320;
-    BIZIOS_RC = 321;
-    BIZIOS_BETA = 322;
-    BIZIOS_ALPHA = 323;
-    BIZANDROID = 336;
-    BIZANDROID_RC = 337;
-    BIZANDROID_BETA = 338;
-    BIZANDROID_ALPHA = 339;
-    BIZBOT = 352;
-    BIZBOT_RC = 353;
-    BIZBOT_BETA = 354;
-    BIZBOT_ALPHA = 355;
-    CHROMEOS = 368;
-    CHROMEOS_RC = 369;
-    CHROMEOS_BETA = 370;
-    CHROMEOS_ALPHA = 371;
-    ANDROIDLITE = 384;
-    ANDROIDLITE_RC = 385;
-    ANDROIDLITE_BETA = 386;
-    ANDROIDLITE_ALPHA = 387;
-    WIN10 = 400;
-    WIN10_RC = 401;
-    WIN10_BETA = 402;
-    WIN10_ALPHA = 403;
-    BIZWEB = 416;
-    BIZWEB_RC = 417;
-    BIZWEB_BETA = 418;
-    BIZWEB_ALPHA = 419;
-    DUMMYPRIMARY = 432;
-    DUMMYPRIMARY_RC = 433;
-    DUMMYPRIMARY_BETA = 434;
-    DUMMYPRIMARY_ALPHA = 435;
-    SQUARE = 448;
-    SQUARE_RC = 449;
-    SQUARE_BETA = 450;
-    SQUARE_ALPHA = 451;
-    INTERNAL = 464;
-    INTERNAL_RC = 465;
-    INTERNAL_BETA = 466;
-    INTERNAL_ALPHA = 467;
-    CLOVAFRIENDS = 480;
-    CLOVAFRIENDS_RC = 481;
-    CLOVAFRIENDS_BETA = 482;
-    CLOVAFRIENDS_ALPHA = 483;
-    WATCHOS = 496;
-    WATCHOS_RC = 497;
-    WATCHOS_BETA = 498;
-    WATCHOS_ALPHA = 499;
-    OPENCHAT_PLUG = 512;
-    OPENCHAT_PLUG_RC = 513;
-    OPENCHAT_PLUG_BETA = 514;
-    OPENCHAT_PLUG_ALPHA = 515;
-    ANDROIDSECONDARY = 528;
-    ANDROIDSECONDARY_RC = 529;
-    ANDROIDSECONDARY_BETA = 530;
-    ANDROIDSECONDARY_ALPHA = 531;
-    WEAROS = 544;
-    WEAROS_RC = 545;
-    WEAROS_BETA = 546;
-    WEAROS_ALPHA = 547;
-}
-
 enum ApplicationType {
     IOS = 16;
     IOS_RC = 17;
@@ -338,16 +199,6 @@ enum ContactSetting {
     CONTACT_SETTING_DELETE = 16;
     CONTACT_SETTING_FRIEND_RINGTONE = 32;
     CONTACT_SETTING_FRIEND_RINGBACK_TONE = 64;
-}
-
-enum ContactStatus {
-    UNSPECIFIED = 0;
-    FRIEND = 1;
-    FRIEND_BLOCKED = 2;
-    RECOMMEND = 3;
-    RECOMMEND_BLOCKED = 4;
-    DELETED = 5;
-    DELETED_BLOCKED = 6;
 }
 
 enum ContactStatus {
@@ -1962,15 +1813,6 @@ enum SpammerReason {
     SCAM = 5;
 }
 
-enum SpammerReason {
-    OTHER = 0;
-    ADVERTISING = 1;
-    GENDER_HARASSMENT = 2;
-    HARASSMENT = 3;
-    IMPERSONATION = 4;
-    SCAM = 5;
-}
-
 enum SpotCategory {
     UNKNOWN = 0;
     GOURMET = 1;
@@ -2045,15 +1887,6 @@ enum SquareMembershipState {
     BANNED = 6;
     DELETED = 7;
     JOIN_REQUEST_WITHDREW = 8;
-}
-
-enum StickerResourceType {
-    STATIC = 1;
-    ANIMATION = 2;
-    SOUND = 3;
-    ANIMATION_SOUND = 4;
-    POPUP = 5;
-    POPUP_SOUND = 6;
 }
 
 enum StickerResourceType {
@@ -2160,14 +1993,6 @@ enum Uf_EnumC14873o {
 enum VR0_l {
     DEFAULT = 1;
     UEN = 2;
-}
-
-enum VerificationMethod {
-    NO_AVAILABLE = 0;
-    PIN_VIA_SMS = 1;
-    CALLERID_INDIGO = 2;
-    PIN_VIA_TTS = 4;
-    SKIP = 10;
 }
 
 enum VerificationResult {
@@ -3688,20 +3513,8 @@ struct AuthPublicKeyCredential {
     4: AuthenticationExtensionsClientOutputs extensionResults;
 }
 
-struct AuthPublicKeyCredential {
-    1: string id;
-    2: string type;
-    3: AuthenticatorAssertionResponse response;
-    4: AuthenticationExtensionsClientOutputs extensionResults;
-}
-
 struct AuthSessionRequest {
     1: map<string, string> metaData;
-}
-
-struct AuthenticateWithPaakRequest {
-    1: string authSessionId;
-    2: AuthPublicKeyCredential credential;
 }
 
 struct AuthenticateWithPaakRequest {
@@ -3709,8 +3522,63 @@ struct AuthenticateWithPaakRequest {
     2: AuthPublicKeyCredential credential;
 }
 
-struct AuthenticationExtensionsClientInputs {
-    91: set<string> lineAuthenSel;
+struct ChannelPaakAuthnService_AuthenticateWithPaakRequest {
+    1: string authSessionId;
+    2: AuthPublicKeyCredential credential;
+}
+
+struct authenticateWithPaak_args {
+    1: AuthenticateWithPaakRequest request;
+}
+
+struct authenticateWithPaak_result {
+    0: o80_C32273b success;
+    1: SecondaryPwlessLoginException e;
+}
+
+struct ChannelPaakAuthnService_authenticateWithPaak_args {
+    1: ChannelPaakAuthnService_AuthenticateWithPaakRequest request;
+}
+
+struct ChannelPaakAuthnService_authenticateWithPaak_result {
+    0: n80_C31222b success;
+    1: ChannelPaakAuthnException cpae;
+    2: TokenAuthException tae;
+}
+
+struct GetChallengeForPaakAuthRequest {
+    1: string sessionId;
+}
+
+struct ChannelPaakAuthnService_GetChallengeForPaakAuthRequest {
+    1: string authSessionId;
+}
+
+struct GetChallengeForPaakAuthResponse {
+    1: o80_p80_j options;
+}
+
+struct ChannelPaakAuthnService_GetChallengeForPaakAuthResponse {
+    1: PublicKeyCredentialRequestOptions options;
+}
+
+struct getChallengeForPaakAuth_args {
+    1: GetChallengeForPaakAuthRequest request;
+}
+
+struct getChallengeForPaakAuth_result {
+    0: GetChallengeForPaakAuthResponse success;
+    1: SecondaryPwlessLoginException e;
+}
+
+struct ChannelPaakAuthnService_getChallengeForPaakAuth_args {
+    1: ChannelPaakAuthnService_GetChallengeForPaakAuthRequest request;
+}
+
+struct ChannelPaakAuthnService_getChallengeForPaakAuth_result {
+    0: ChannelPaakAuthnService_GetChallengeForPaakAuthResponse success;
+    1: ChannelPaakAuthnException cpae;
+    2: TokenAuthException tae;
 }
 
 struct AuthenticationExtensionsClientInputs {
@@ -3719,17 +3587,6 @@ struct AuthenticationExtensionsClientInputs {
 
 struct AuthenticationExtensionsClientOutputs {
     91: bool lineAuthenSel;
-}
-
-struct AuthenticationExtensionsClientOutputs {
-    91: bool lineAuthenSel;
-}
-
-struct AuthenticatorAssertionResponse {
-    1: string clientDataJSON;
-    2: string authenticatorData;
-    3: string signature;
-    4: string userHandle;
 }
 
 struct AuthenticatorAssertionResponse {
@@ -4720,14 +4577,6 @@ struct CreateSessionResponse {
     1: string sessionId;
 }
 
-struct CreateSessionResponse {
-    1: string sessionId;
-}
-
-struct CreateSessionResponse {
-    1: string sessionId;
-}
-
 struct CreateSquareChatAnnouncementRequest {
     1: i32 reqSeq;
     2: string squareChatMid;
@@ -4871,16 +4720,6 @@ struct DetermineMediaMessageFlowResponse {
 }
 
 struct Device {
-    1: string deviceModel;
-    2: string deviceId;
-}
-
-struct Device {
-    1: string udid;
-    2: string deviceModel;
-}
-
-struct Device {
     1: string udid;
     2: string deviceModel;
 }
@@ -4946,11 +4785,6 @@ struct E2EENegotiationResult {
     1: set<i32> allowedTypes;
     2: Pb1_C13097n4 publicKey;
     3: i32 specVersion;
-}
-
-struct EapLogin {
-    1: Q70_q type;
-    2: string accessToken;
 }
 
 struct EapLogin {
@@ -5385,22 +5219,6 @@ struct GetCampaignResponse {
     3: i64 intervalDateTimeMillis;
 }
 
-struct GetChallengeForPaakAuthRequest {
-    1: string authSessionId;
-}
-
-struct GetChallengeForPaakAuthRequest {
-    1: string sessionId;
-}
-
-struct GetChallengeForPaakAuthResponse {
-    1: PublicKeyCredentialRequestOptions options;
-}
-
-struct GetChallengeForPaakAuthResponse {
-    1: o80_p80_j options;
-}
-
 struct GetChallengeForPrimaryRegRequest {
     1: string sessionId;
 }
@@ -5779,22 +5597,40 @@ struct GetLiveTalkSpeakersForNonMemberResponse {
 }
 
 struct GetLoginActorContextRequest {
-    1: string authSessionId;
-}
-
-struct GetLoginActorContextRequest {
     1: string sessionId;
 }
 
-struct GetLoginActorContextResponse {
-    1: string appType;
-    2: string accessLocation;
+struct SecondaryQrCodeLoginService_GetLoginActorContextRequest {
+    1: string authSessionId;
 }
 
 struct GetLoginActorContextResponse {
     1: string applicationType;
     2: string ipAddress;
     3: string location;
+}
+
+struct SecondaryQrCodeLoginService_GetLoginActorContextResponse {
+    1: string appType;
+    2: string accessLocation;
+}
+
+struct getLoginActorContext_args {
+    1: GetLoginActorContextRequest request;
+}
+
+struct getLoginActorContext_result {
+    0: GetLoginActorContextResponse success;
+    1: SecondaryPwlessLoginException e;
+}
+
+struct SecondaryQrCodeLoginService_getLoginActorContext_args {
+    1: SecondaryQrCodeLoginService_GetLoginActorContextRequest request;
+}
+
+struct SecondaryQrCodeLoginService_getLoginActorContext_result {
+    0: SecondaryQrCodeLoginService_GetLoginActorContextResponse success;
+    1: SecondaryQrCodeException e;
 }
 
 struct GetMappedProfileIdsRequest {
@@ -8062,12 +7898,30 @@ struct OkButton {
 }
 
 struct OpenSessionRequest {
+    1: map<string, string> metaData;
+}
+
+struct AccountAuthFactorEapConnectService_OpenSessionRequest {
     1: Device device;
     2: Q70_q type;
 }
 
-struct OpenSessionRequest {
-    1: map<string, string> metaData;
+struct openSession_args {
+    1: OpenSessionRequest request;
+}
+
+struct openSession_result {
+    0: string success;
+    1: AuthException e;
+}
+
+struct AccountAuthFactorEapConnectService_openSession_args {
+    1: AccountAuthFactorEapConnectService_OpenSessionRequest request;
+}
+
+struct AccountAuthFactorEapConnectService_openSession_result {
+    0: OpenSessionResponse success;
+    1: AccountEapConnectException e;
 }
 
 struct OpenSessionResponse {
@@ -8127,23 +7981,6 @@ struct PartialFullSyncResponse {
 struct PasswordHashingParameters {
     1: string hmacKey;
     2: ScryptParams scryptParams;
-}
-
-struct PasswordHashingParameters {
-    1: string hmacKey;
-    2: ScryptParams scryptParams;
-}
-
-struct PasswordValidationRule {
-    1: T70_p1 type;
-    2: list<string> pattern;
-    3: string clientNoticeMessage;
-}
-
-struct PasswordValidationRule {
-    1: U70_q type;
-    2: list<string> pattern;
-    3: string clientNoticeMessage;
 }
 
 struct PasswordValidationRule {
@@ -8794,24 +8631,9 @@ struct PublicKeyCredentialDescriptor {
     3: set<string> transports;
 }
 
-struct PublicKeyCredentialDescriptor {
-    1: string type;
-    2: string id;
-    3: set<string> transports;
-}
-
 struct PublicKeyCredentialParameters {
     1: string type;
     2: i32 alg;
-}
-
-struct PublicKeyCredentialRequestOptions {
-    1: string challenge;
-    2: i64 timeout;
-    3: string rpId;
-    4: set<PublicKeyCredentialDescriptor> allowCredentials;
-    5: string userVerification;
-    6: AuthenticationExtensionsClientInputs extensions;
 }
 
 struct PublicKeyCredentialRequestOptions {
@@ -9058,20 +8880,6 @@ struct RefreshAccessTokenResponse {
     3: RetryPolicy retryPolicy;
     4: i64 tokenIssueTimeEpochSec;
     5: string refreshToken;
-}
-
-struct RefreshApiRetryPolicy {
-    1: i64 initialDelayInMillis;
-    2: i64 maxDelayInMillis;
-    3: double multiplier;
-    4: double jitterRate;
-}
-
-struct RefreshApiRetryPolicy {
-    1: i64 initialDelayInMillis;
-    2: i64 maxDelayInMillis;
-    3: double multiplier;
-    4: double jitterRate;
 }
 
 struct RefreshApiRetryPolicy {
@@ -9535,18 +9343,6 @@ struct ScenarioSet {
 
 struct ScoreInfo {
     1: AssetServiceInfo assetServiceInfo;
-}
-
-struct ScryptParams {
-    1: string salt;
-    2: string nrp;
-    3: i32 dkLen;
-}
-
-struct ScryptParams {
-    1: string salt;
-    2: string nrp;
-    3: i64 dkLen;
 }
 
 struct ScryptParams {
@@ -10555,12 +10351,6 @@ struct Sticker {
     3: AR0_zR0_h stickerSize;
 }
 
-struct Sticker {
-    1: string stickerId;
-    2: StickerResourceType resourceType;
-    3: zR0_EnumC40578c popupLayer;
-}
-
 struct StickerDisplayData {
     1: string stickerHash;
     2: StickerResourceType stickerResourceType;
@@ -10957,15 +10747,6 @@ struct TokenV3IssueResult {
     6: i64 tokenIssueTimeEpochSec;
 }
 
-struct TokenV3IssueResult {
-    1: string accessToken;
-    2: string refreshToken;
-    3: i64 durationUntilRefreshInSec;
-    4: RefreshApiRetryPolicy refreshApiRetryPolicy;
-    5: string loginSessionId;
-    6: i64 tokenIssueTimeEpochSec;
-}
-
 struct Tooltip {
     1: string text;
     2: i64 revisionTimeMillis;
@@ -11067,13 +10848,31 @@ struct UpdatePasswordRequest {
 }
 
 struct UpdateProfileAttributesRequest {
+    1: map<i32, ProfileContent> profileAttributes;
+}
+
+struct MultiProfileService_UpdateProfileAttributesRequest {
     1: i32 reqSeq;
     2: map<i32, gN0_L6> profileAttributes;
     3: string profileId;
 }
 
-struct UpdateProfileAttributesRequest {
-    1: map<i32, ProfileContent> profileAttributes;
+struct updateProfileAttributes_args {
+    1: i32 reqSeq;
+    2: UpdateProfileAttributesRequest request;
+}
+
+struct updateProfileAttributes_result {
+    1: TalkException e;
+}
+
+struct MultiProfileService_updateProfileAttributes_args {
+    1: MultiProfileService_UpdateProfileAttributesRequest request;
+}
+
+struct MultiProfileService_updateProfileAttributes_result {
+    0: gN0_C25143G success;
+    1: TalkException e;
 }
 
 struct UpdateReason {
@@ -11221,16 +11020,6 @@ struct UserPhoneNumber {
     2: string countryCode;
 }
 
-struct UserPhoneNumber {
-    1: string phoneNumber;
-    2: string countryCode;
-}
-
-struct UserProfile {
-    1: string displayName;
-    2: string profileImageUrl;
-}
-
 struct UserProfile {
     1: string displayName;
     2: string profileImageUrl;
@@ -11243,22 +11032,6 @@ struct UserRestrictionExtraInfo {
 struct V1PasswordHashingParameters {
     1: string aesKey;
     2: string salt;
-}
-
-struct V1PasswordHashingParameters {
-    1: string aesKey;
-    2: string salt;
-}
-
-struct VerificationSessionData {
-    1: string sessionId;
-    2: VerificationMethod method;
-    3: string callback;
-    4: string normalizedPhone;
-    5: string countryCode;
-    6: string nationalSignificantNumber;
-    7: list<i32> availableVerificationMethods;
-    8: string callerIdMask;
 }
 
 struct VerifyAccountUsingHashedPwdRequest {
@@ -11333,12 +11106,30 @@ struct I80_J0 {
 }
 
 struct VerifyPinCodeRequest {
+    1: string pinCode;
+}
+
+struct SecondaryQrCodeLoginService_VerifyPinCodeRequest {
     1: string authSessionId;
     2: string pinCode;
 }
 
-struct VerifyPinCodeRequest {
-    1: string pinCode;
+struct verifyPinCode_args {
+    1: VerifyPinCodeRequest request;
+}
+
+struct verifyPinCode_result {
+    0: S70_k success;
+    1: SecondAuthFactorPinCodeException e;
+}
+
+struct SecondaryQrCodeLoginService_verifyPinCode_args {
+    1: SecondaryQrCodeLoginService_VerifyPinCodeRequest request;
+}
+
+struct SecondaryQrCodeLoginService_verifyPinCode_result {
+    0: q80_q success;
+    1: SecondaryQrCodeException e;
 }
 
 struct VerifyQrCodeRequest {
@@ -11353,11 +11144,6 @@ struct VerifySocialLoginResponse {
 }
 
 struct I80_K0 {
-    1: string baseUrl;
-    2: string token;
-}
-
-struct WebAuthDetails {
     1: string baseUrl;
     2: string token;
 }
@@ -12584,25 +12370,6 @@ struct authenticateUsingBankAccountEx_result {
     1: PaymentException e;
 }
 
-struct authenticateWithPaak_args {
-    1: AuthenticateWithPaakRequest request;
-}
-
-struct authenticateWithPaak_args {
-    1: AuthenticateWithPaakRequest request;
-}
-
-struct authenticateWithPaak_result {
-    0: n80_C31222b success;
-    1: ChannelPaakAuthnException cpae;
-    2: TokenAuthException tae;
-}
-
-struct authenticateWithPaak_result {
-    0: o80_C32273b success;
-    1: SecondaryPwlessLoginException e;
-}
-
 struct blockContact_args {
     1: i32 reqSeq;
     2: string id;
@@ -13131,19 +12898,8 @@ struct MessageStatusContents {
     1: _any messageReactionStatus;
 }
 
-struct PopupContent {
-    1: MainPopup mainPopUp;
-    2: ChatroomPopup chatroomPopup;
-}
-
 struct SquareActivityScore {
     1: _any cleanScore;
-}
-struct TextMessageAnnouncementContents {
-    1: string messageId;
-    2: string text;
-    3: string senderSquareMemberMid;
-    4: i64 createdAt;
 }
 struct SquareChatAnnouncementContents {
     1: TextMessageAnnouncementContents textMessageAnnouncementContents;
@@ -13268,36 +13024,36 @@ struct createRoomV2_result {
 }
 
 struct createSession_args {
-    1: R70_a request;
-}
-
-struct createSession_args {
-    1: U70_a request;
-}
-
-struct createSession_args {
     1: h80_C25643c request;
-}
-
-struct I80_C26365A {
-    1: I80_C26404h request;
-}
-
-struct createSession_result {
-    0: CreateSessionResponse success;
-    1: PwlessCredentialException e;
-}
-
-struct createSession_result {
-    0: CreateSessionResponse success;
-    1: PasswordUpdateException pue;
-    2: TokenAuthException tae;
 }
 
 struct createSession_result {
     0: CreateSessionResponse success;
     1: PrimaryQrCodeMigrationException pqme;
     2: TokenAuthException tae;
+}
+
+struct PwlessPrimaryRegistrationService_createSession_args {
+    1: R70_a request;
+}
+
+struct PwlessPrimaryRegistrationService_createSession_result {
+    0: CreateSessionResponse success;
+    1: PwlessCredentialException e;
+}
+
+struct PasswordUpdateService_createSession_args {
+    1: U70_a request;
+}
+
+struct PasswordUpdateService_createSession_result {
+    0: CreateSessionResponse success;
+    1: PasswordUpdateException pue;
+    2: TokenAuthException tae;
+}
+
+struct I80_C26365A {
+    1: I80_C26404h request;
 }
 
 struct I80_C26366B {
@@ -13948,25 +13704,6 @@ struct getCampaign_result {
     1: WalletException e;
 }
 
-struct getChallengeForPaakAuth_args {
-    1: GetChallengeForPaakAuthRequest request;
-}
-
-struct getChallengeForPaakAuth_args {
-    1: GetChallengeForPaakAuthRequest request;
-}
-
-struct getChallengeForPaakAuth_result {
-    0: GetChallengeForPaakAuthResponse success;
-    1: ChannelPaakAuthnException cpae;
-    2: TokenAuthException tae;
-}
-
-struct getChallengeForPaakAuth_result {
-    0: GetChallengeForPaakAuthResponse success;
-    1: SecondaryPwlessLoginException e;
-}
-
 struct getChallengeForPrimaryReg_args {
     1: GetChallengeForPrimaryRegRequest request;
 }
@@ -14508,24 +14245,6 @@ struct getLinkedDevices_result {
     1: ThingsException e;
 }
 
-struct getLoginActorContext_args {
-    1: GetLoginActorContextRequest request;
-}
-
-struct getLoginActorContext_args {
-    1: GetLoginActorContextRequest request;
-}
-
-struct getLoginActorContext_result {
-    0: GetLoginActorContextResponse success;
-    1: SecondaryPwlessLoginException e;
-}
-
-struct getLoginActorContext_result {
-    0: GetLoginActorContextResponse success;
-    1: SecondaryQrCodeException e;
-}
-
 struct getMappedProfileIds_args {
     1: GetMappedProfileIdsRequest request;
 }
@@ -15000,10 +14719,6 @@ struct getRecommendationIds_result {
 }
 
 struct getRecommendationList_args {
-    1: zR0_C40576a request;
-}
-
-struct getRecommendationList_args {
     2: YN0_Ob1_W getRecommendationRequest;
 }
 
@@ -15012,7 +14727,11 @@ struct getRecommendationList_result {
     1: ShopException e;
 }
 
-struct getRecommendationList_result {
+struct SuggestTrialService_getRecommendationList_args {
+    1: zR0_C40576a request;
+}
+
+struct SuggestTrialService_getRecommendationList_result {
     0: GetSuggestTrialRecommendationResponse success;
     1: SuggestTrialException e;
 }
@@ -15835,24 +15554,6 @@ struct openAuthSession_result {
 struct openProximityMatch_result {
     0: string success;
     1: TalkException e;
-}
-
-struct openSession_args {
-    1: OpenSessionRequest request;
-}
-
-struct openSession_args {
-    1: OpenSessionRequest request;
-}
-
-struct openSession_result {
-    0: OpenSessionResponse success;
-    1: AccountEapConnectException e;
-}
-
-struct openSession_result {
-    0: string success;
-    1: AuthException e;
 }
 
 struct permitLogin_args {
@@ -16872,24 +16573,6 @@ struct updateProfileAttribute_result {
     1: TalkException e;
 }
 
-struct updateProfileAttributes_args {
-    1: UpdateProfileAttributesRequest request;
-}
-
-struct updateProfileAttributes_args {
-    1: i32 reqSeq;
-    2: UpdateProfileAttributesRequest request;
-}
-
-struct updateProfileAttributes_result {
-    0: gN0_C25143G success;
-    1: TalkException e;
-}
-
-struct updateProfileAttributes_result {
-    1: TalkException e;
-}
-
 struct updateSafetyStatus_args {
     1: UpdateSafetyStatusRequest req;
 }
@@ -17067,24 +16750,6 @@ struct I80_p0 {
     1: I80_C26390a e;
 }
 
-struct verifyPinCode_args {
-    1: VerifyPinCodeRequest request;
-}
-
-struct verifyPinCode_args {
-    1: VerifyPinCodeRequest request;
-}
-
-struct verifyPinCode_result {
-    0: S70_k success;
-    1: SecondAuthFactorPinCodeException e;
-}
-
-struct verifyPinCode_result {
-    0: q80_q success;
-    1: SecondaryQrCodeException e;
-}
-
 struct verifyQrCode_args {
     1: VerifyQrCodeRequest request;
 }
@@ -17175,6 +16840,7 @@ struct VerificationSessionData {
     5: string countryCode;
     6: string nationalSignificantNumber;
     7: list<VerificationMethod> availableVerificationMethods;
+    8: string callerIdMask;
 }
 
 struct LoginResult {
@@ -20204,4 +19870,158 @@ struct verifyPassword_result {
     0: VerifyPasswordResponse success;
     1: SecureBackupPasswordVerificationException sbpve;
     2: TokenAuthException tae;
+}
+
+// Per-service variants of methods that several services share. A call is
+// read with `<Service>_<method>_args`/`_result` when the path it goes to
+// belongs to that service, else with the plain `<method>_*`.
+
+struct GetCountryInfoRequest {
+    1: string authSessionId;
+    2: SimCard simCard;
+}
+
+struct CheckEmailAssignedRequest {
+    1: string authSessionId;
+}
+
+struct CheckIfPasswordSetVerificationEmailVerifiedRequest {
+    1: string authSessionId;
+}
+
+struct GetAcctVerifMethodRequest {
+    1: string authSessionId;
+}
+
+struct GetMaskedEmailRequest {
+    1: string authSessionId;
+}
+
+struct RequestToSendPasswordSetVerificationEmailRequest {
+    1: string authSessionId;
+    2: string email;
+}
+
+struct CheckIfPasswordSetVerificationEmailVerifiedResponse {
+    1: bool verified;
+}
+
+struct PrimaryAccountReLoginService_getCountryInfo_args {
+    1: GetCountryInfoRequest request;
+}
+
+struct PrimaryAccountReLoginService_getCountryInfo_result {
+    0: GetCountryInfoResponse success;
+    1: AccountReloginException e;
+}
+
+struct PrimaryAccountReLoginService_getPhoneVerifMethodV2_result {
+    0: GetPhoneVerifMethodV2Response success;
+    1: AccountReloginException e;
+}
+
+struct PrimaryAccountReLoginService_requestToSendPhonePinCode_result {
+    0: ReqToSendPhonePinCodeResponse success;
+    1: AccountReloginException e;
+}
+
+struct PrimaryAccountReLoginService_verifyEapLogin_result {
+    1: AccountReloginException e;
+}
+
+struct PrimaryAccountReLoginService_verifyPhonePinCode_result {
+    0: VerifyPhonePinCodeResponse success;
+    1: AccountReloginException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_checkEmailAssigned_args {
+    1: CheckEmailAssignedRequest request;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_checkEmailAssigned_result {
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_checkIfPasswordSetVerificationEmailVerified_args {
+    1: CheckIfPasswordSetVerificationEmailVerifiedRequest request;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_checkIfPasswordSetVerificationEmailVerified_result {
+    0: CheckIfPasswordSetVerificationEmailVerifiedResponse success;
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_getAcctVerifMethod_args {
+    1: GetAcctVerifMethodRequest request;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_getAcctVerifMethod_result {
+    0: GetAcctVerifMethodResponse success;
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_getCountryInfo_args {
+    1: GetCountryInfoRequest request;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_getCountryInfo_result {
+    0: GetCountryInfoResponse success;
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_getMaskedEmail_args {
+    1: GetMaskedEmailRequest request;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_getMaskedEmail_result {
+    0: GetMaskedEmailResponse success;
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_getPasswordHashingParametersForPwdReg_result {
+    0: GetPasswordHashingParametersForPwdRegResponse success;
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_getPasswordHashingParametersForPwdVerif_result {
+    0: GetPasswordHashingParametersForPwdVerifResponse success;
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_getPhoneVerifMethodV2_result {
+    0: GetPhoneVerifMethodV2Response success;
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_requestToSendPasswordSetVerificationEmail_args {
+    1: RequestToSendPasswordSetVerificationEmailRequest request;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_requestToSendPasswordSetVerificationEmail_result {
+    0: RequestToSendPasswordSetVerificationEmailResponse success;
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_requestToSendPhonePinCode_result {
+    0: ReqToSendPhonePinCodeResponse success;
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_setHashedPassword_result {
+    0: T70_g1 success;
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_verifyAccountUsingHashedPwd_result {
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_verifyEapLogin_result {
+    0: VerifyEapLoginResponse success;
+    1: AccountSSRestoreException e;
+}
+
+struct PrimaryAccountSmartSwitchRestoreService_verifyPhonePinCode_result {
+    0: VerifyPhonePinCodeResponse success;
+    1: AccountSSRestoreException e;
 }
