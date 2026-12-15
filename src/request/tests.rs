@@ -469,6 +469,80 @@ async fn kicked_out_session_stops_the_client() {
 }
 
 #[tokio::test]
+async fn relation_rejections_are_read_from_the_reply() {
+    // RejectedException { rejectionReason: NOT_FOUND (8) }, then
+    // MessageDefinedRejectedException { message }.
+    let (endpoint, _seen) = serve(vec![
+        reply(
+            "findContactBySearchIdOrTicketV3",
+            vec![(1, TValue::Struct(vec![(1, TValue::I32(8))]))],
+        ),
+        reply(
+            "findContactBySearchIdOrTicketV3",
+            vec![(4, TValue::Struct(vec![(1, TValue::string("Not now."))]))],
+        ),
+    ])
+    .await;
+    let c = client(&endpoint, Arc::new(MemoryStorage::new()));
+    let relation = c.relation();
+    let err = relation
+        .find_contact_by_search_id_or_ticket_v3("someone")
+        .await
+        .unwrap_err();
+    assert_eq!(
+        err.rejection(),
+        Some(crate::error::Rejection::Rejected {
+            reason: crate::error::RejectionReason::NotFound,
+            hint: None,
+        })
+    );
+    let err = relation
+        .find_contact_by_search_id_or_ticket_v3("someone")
+        .await
+        .unwrap_err();
+    assert_eq!(
+        err.rejection(),
+        Some(crate::error::Rejection::Message {
+            message: "Not now.".into(),
+            hint: None,
+        })
+    );
+    assert_eq!(c.kicked_out(), None);
+}
+
+#[tokio::test]
+async fn a_relation_rejection_is_not_read_as_a_talk_exception() {
+    // RejectedException { rejectionReason: INVALID_TARGET_USER (1) }. As a
+    // TalkException its 1 would be AUTHENTICATION_FAILED and end the
+    // session.
+    let (endpoint, _seen) = serve(vec![reply(
+        "addFriendByMid",
+        vec![(1, TValue::Struct(vec![(1, TValue::I32(1))]))],
+    )])
+    .await;
+    let c = client(&endpoint, Arc::new(MemoryStorage::new()));
+    let err = c
+        .relation()
+        .add_friend_by_mid(crate::service::relation::AddFriendByMidOptions::new(
+            "u1",
+            crate::service::relation::AddFriendVia::SearchId("someone".into()),
+        ))
+        .await
+        .unwrap_err();
+    assert_eq!(err.code(), None);
+    assert!(!err.is_auth_dead());
+    assert_eq!(
+        err.rejection(),
+        Some(crate::error::Rejection::Rejected {
+            reason: crate::error::RejectionReason::InvalidTargetUser,
+            hint: None,
+        })
+    );
+    assert_eq!(c.kicked_out(), None);
+    assert!(!c.is_disabled());
+}
+
+#[tokio::test]
 async fn authentication_failed_ends_a_secondary_session() {
     // TalkException { code: AUTHENTICATION_FAILED (1) }
     let (endpoint, _seen) = serve(vec![reply(
@@ -669,6 +743,37 @@ async fn logout_of_an_ended_session_counts_as_done() {
     assert_eq!(ends, 1);
     assert!(c.is_disabled());
     assert_eq!(seen.lock().unwrap().len(), 1);
+}
+
+#[tokio::test]
+async fn a_qr_login_session_error_is_read_as_a_qr_login_one() {
+    // `createSession` is also a method of other services, and the IDL's
+    // `createSession_result` is theirs; QR login's own exception must win.
+    let (endpoint, _seen) = serve(vec![reply(
+        "createSession",
+        vec![(
+            1,
+            TValue::Struct(vec![
+                (1, TValue::I32(100)),
+                (2, TValue::Binary(b"try again later".to_vec())),
+            ]),
+        )],
+    )])
+    .await;
+    let c = client(&endpoint, Arc::new(MemoryStorage::new()));
+    let err = c
+        .request(
+            vec![],
+            "createSession",
+            RequestOptions::new("/acct/lgn/sq/v1", Protocol::Compact).parse(Parse::Raw),
+        )
+        .await
+        .unwrap_err();
+    assert_eq!(err.code(), Some("INVALID_CONTEXT"));
+    let Error::Request { data, .. } = &err else {
+        panic!("not a request error: {err:?}");
+    };
+    assert_eq!(data["alertMessage"].as_str(), Some("try again later"));
 }
 
 #[test]
