@@ -22,7 +22,7 @@ impl PrimaryAccountReLoginService<'_> {
         self.call("createSession", args).await
     }
 
-    /// `getCountryInfo(authSessionId: string, simCard: SimCard)`.
+    /// `getCountryInfo(request: GetCountryInfoRequest)`.
     pub async fn get_country_info(&self, args: impl Into<Value>) -> Result<Value> {
         self.call("getCountryInfo", args).await
     }

@@ -53,7 +53,7 @@ impl MultiProfileService<'_> {
         self.call("mapProfileToUsers", args).await
     }
 
-    /// `updateProfileAttributes(reqSeq: i32, request: UpdateProfileAttributesRequest)`.
+    /// `updateProfileAttributes(request: {reqSeq, profileAttributes, profileId})`.
     pub async fn update_profile_attributes(&self, args: impl Into<Value>) -> Result<Value> {
         self.call("updateProfileAttributes", args).await
     }
