@@ -85,8 +85,8 @@ pub fn exception_type(path: &str) -> &'static str {
 /// sync over HTTP or LEGY push, and its compact message endpoints) or
 /// AuthService (`/AS4`, and `/RS4` for `logoutZ`). A bare
 /// `NOT_AUTHORIZED_DEVICE` ends the session only when one of these answers
-/// it. Other services, such as RelationService (`/RE4`), answer it to
-/// refuse one call; if the session did end, the next TalkService call says
+/// it. From any other service, such as RelationService (`/RE4`), it only
+/// fails that call; if the session did end, the next TalkService call says
 /// so.
 pub fn is_session_path(path: &str) -> bool {
     matches!(

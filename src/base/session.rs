@@ -290,7 +290,7 @@ mod tests {
             path: path.into(),
             data,
         };
-        // RelationService refuses one call; the session goes on.
+        // From RelationService it fails one call; the session goes on.
         let relation = at("/RE4", crate::tv!({"code": "NOT_AUTHORIZED_DEVICE"}));
         assert_eq!(LogoutReason::from_error_for(&relation, true), None);
         assert_eq!(LogoutReason::from_error_for(&relation, false), None);
