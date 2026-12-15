@@ -345,15 +345,17 @@ impl BaseClient {
         };
 
         if let Some((fid, exc)) = exception {
-            let data = match opts.parse {
-                Parse::Result => match schema
-                    .get_struct(&result_def)
-                    .and_then(|d| d.field_by_id(*fid))
-                {
-                    Some(f) => thrift::decode_value(schema, &f.ty, exc),
-                    None => thrift::decode_struct(schema, Some(exception_type(opts.path)), exc),
-                },
-                _ => thrift::decode_struct(schema, Some(exception_type(opts.path)), exc),
+            // Read the exception as the type the method declares for its
+            // field, whatever `opts.parse` says about the success value.
+            // Field ids differ by method: RelationService's field 1 is a
+            // RejectedException, and read as a TalkException its reason
+            // NOT_FOUND (8) would become NOT_AUTHORIZED_DEVICE (8).
+            let data = match schema
+                .get_struct(&result_def)
+                .and_then(|d| d.field_by_id(*fid))
+            {
+                Some(f) => thrift::decode_value(schema, &f.ty, exc),
+                None => thrift::decode_struct(schema, Some(exception_type(opts.path)), exc),
             };
             return Err(Error::Request {
                 method: method.to_string(),
