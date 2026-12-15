@@ -745,6 +745,37 @@ async fn logout_of_an_ended_session_counts_as_done() {
     assert_eq!(seen.lock().unwrap().len(), 1);
 }
 
+#[tokio::test]
+async fn a_qr_login_session_error_is_read_as_a_qr_login_one() {
+    // `createSession` is also a method of other services, and the IDL's
+    // `createSession_result` is theirs; QR login's own exception must win.
+    let (endpoint, _seen) = serve(vec![reply(
+        "createSession",
+        vec![(
+            1,
+            TValue::Struct(vec![
+                (1, TValue::I32(100)),
+                (2, TValue::Binary(b"try again later".to_vec())),
+            ]),
+        )],
+    )])
+    .await;
+    let c = client(&endpoint, Arc::new(MemoryStorage::new()));
+    let err = c
+        .request(
+            vec![],
+            "createSession",
+            RequestOptions::new("/acct/lgn/sq/v1", Protocol::Compact).parse(Parse::Raw),
+        )
+        .await
+        .unwrap_err();
+    assert_eq!(err.code(), Some("INVALID_CONTEXT"));
+    let Error::Request { data, .. } = &err else {
+        panic!("not a request error: {err:?}");
+    };
+    assert_eq!(data["alertMessage"].as_str(), Some("try again later"));
+}
+
 #[test]
 fn qr_login_errors_decode_with_their_own_codes() {
     use crate::thrift::{Schema, TValue, decode_struct};

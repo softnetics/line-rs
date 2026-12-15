@@ -77,9 +77,12 @@ pub fn exception_type(path: &str) -> &'static str {
         // own code enum (`y45/m` in the APK): 100 is INVALID_CONTEXT there,
         // not a TalkException code.
         p if p.to_ascii_lowercase().ends_with("/lgn/sq/v1") => "SecondaryQrCodeException",
-        _ => "TalkException",
+        _ => DEFAULT_EXCEPTION,
     }
 }
+
+/// What [`exception_type`] gives for a path without its own type.
+const DEFAULT_EXCEPTION: &str = "TalkException";
 
 /// Raw HTTP response (after LEGY decryption when used).
 #[derive(Debug)]
@@ -345,17 +348,25 @@ impl BaseClient {
         };
 
         if let Some((fid, exc)) = exception {
-            // Read the exception as the type the method declares for its
-            // field, whatever `opts.parse` says about the success value.
-            // Field ids differ by method: RelationService's field 1 is a
+            // A path with its own exception type (QR login, Square, ...)
+            // always throws that one. Elsewhere, read the exception as the
+            // type the method declares for its field, whatever `opts.parse`
+            // says about the success value: RelationService's field 1 is a
             // RejectedException, and read as a TalkException its reason
             // NOT_FOUND (8) would become NOT_AUTHORIZED_DEVICE (8).
-            let data = match schema
+            //
+            // The path goes first because a method name several services
+            // share has one `<method>_result` here, the last one in the
+            // IDL: `createSession_result` is the QR code migration one, not
+            // the QR login one.
+            let own = exception_type(opts.path);
+            let declared = schema
                 .get_struct(&result_def)
                 .and_then(|d| d.field_by_id(*fid))
-            {
+                .filter(|_| own == DEFAULT_EXCEPTION);
+            let data = match declared {
                 Some(f) => thrift::decode_value(schema, &f.ty, exc),
-                None => thrift::decode_struct(schema, Some(exception_type(opts.path)), exc),
+                None => thrift::decode_struct(schema, Some(own), exc),
             };
             return Err(Error::Request {
                 method: method.to_string(),
