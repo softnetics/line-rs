@@ -423,13 +423,14 @@ impl Error {
     ///
     /// True for:
     ///
-    /// * `AUTHENTICATION_FAILED`, `NOT_AUTHORIZED_DEVICE` and
-    ///   `NOT_AVAILABLE_USER`, the codes that end a session
-    ///   (`NOT_AUTHORIZED_DEVICE` only from a session endpoint, see
-    ///   [`is_session_path`](crate::request::is_session_path));
-    /// * the logout reasons of [`LogoutReason::from_error`]
-    ///   (`V3_TOKEN_CLIENT_LOGGED_OUT`, `DEVICE_LOSE`, ...), which also
-    ///   emit `ClientEvent::KickedOut`;
+    /// * from a session endpoint
+    ///   ([`is_session_path`](crate::request::is_session_path)):
+    ///   `AUTHENTICATION_FAILED`, `NOT_AUTHORIZED_DEVICE` and
+    ///   `NOT_AVAILABLE_USER`, the codes that end a session, and the logout
+    ///   reasons of [`LogoutReason::from_error`] (`V3_TOKEN_CLIENT_LOGGED_OUT`,
+    ///   `DEVICE_LOSE`, ...), which also emit `ClientEvent::KickedOut`. From
+    ///   another service they only refuse that call; the client asks
+    ///   TalkService then, and ends the session if it is over;
     /// * a token `refresh` that LINE refused with `INVALID_REQUEST` (the
     ///   refresh token is no longer valid; `RETRY_REQUIRED` is not dead);
     /// * the library's own `LoggedOut` (kicked out), `ClientClosed` (logged
@@ -455,14 +456,16 @@ impl Error {
                     let code = &data["errorCode"];
                     return code.as_str() == Some("INVALID_REQUEST") || code.as_i64() == Some(1000);
                 }
-                crate::base::LogoutReason::from_error(self).is_some()
-                    || match self.error_code() {
-                        Some(ErrorCode::AuthenticationFailed | ErrorCode::NotAvailableUser) => true,
-                        Some(ErrorCode::NotAuthorizedDevice) => {
-                            crate::request::is_session_path(path)
-                        }
-                        _ => false,
-                    }
+                crate::request::is_session_path(path)
+                    && (crate::base::LogoutReason::from_error(self).is_some()
+                        || matches!(
+                            self.error_code(),
+                            Some(
+                                ErrorCode::AuthenticationFailed
+                                    | ErrorCode::NotAuthorizedDevice
+                                    | ErrorCode::NotAvailableUser
+                            )
+                        ))
             }
             Error::Internal { kind, .. } => {
                 matches!(
@@ -725,16 +728,20 @@ mod tests {
         }
         assert!(talk(8).is_auth_dead());
         assert!(talk("AUTHENTICATION_DIVESTED_BY_OTHER_DEVICE").is_auth_dead());
-        // Other services answer NOT_AUTHORIZED_DEVICE for one call.
-        assert!(!at("/RE4", crate::tv!({"code": "NOT_AUTHORIZED_DEVICE"})).is_auth_dead());
-        assert!(
-            at(
-                "/RE4",
-                crate::tv!({"code": "NOT_AUTHORIZED_DEVICE", "reason": "V3_TOKEN_CLIENT_LOGGED_OUT"})
-            )
-            .is_auth_dead()
-        );
-        assert!(at("/RE4", crate::tv!({"code": "AUTHENTICATION_FAILED"})).is_auth_dead());
+        // Other services answer with these names to refuse one call; the
+        // client asks TalkService instead.
+        for data in [
+            crate::tv!({"code": "NOT_AUTHORIZED_DEVICE"}),
+            crate::tv!({"code": "NOT_AUTHORIZED_DEVICE", "reason": "V3_TOKEN_CLIENT_LOGGED_OUT"}),
+            crate::tv!({"code": "AUTHENTICATION_FAILED"}),
+            crate::tv!({"code": "NOT_AVAILABLE_USER"}),
+            crate::tv!({"code": 1}),
+        ] {
+            assert!(!at("/RE4", data.clone()).is_auth_dead(), "{data:?}");
+        }
+        // Premium's own AUTHENTICATION_FAILED.
+        let premium = "/EXT/line-premium/common/thrift/line-premium-status";
+        assert!(!at(premium, crate::tv!({"code": "AUTHENTICATION_FAILED"})).is_auth_dead());
         assert!(
             at(
                 "/S4",

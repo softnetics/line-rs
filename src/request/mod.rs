@@ -202,16 +202,51 @@ impl BaseClient {
                 Err(e) => {
                     // Only a request made with our own token can end our
                     // session (login flows send other credentials).
-                    if sent_token.is_some()
-                        && !is_refresh_call
-                        && let Some(reason) = self.logout_reason(&e)
-                    {
-                        self.kick_out(reason);
+                    if sent_token.is_some() && !is_refresh_call {
+                        if let Some(reason) = self.logout_reason(&e) {
+                            self.kick_out(reason);
+                        } else if self.logout_named_by(&e).is_some() {
+                            self.check_session(method, opts.path).await;
+                        }
                     }
                     return Err(e);
                 }
                 ok => return ok,
             }
+        }
+    }
+
+    /// Ask TalkService whether the session still works, after another
+    /// service refused `method` with a logout name. That answer alone does
+    /// not end the session: premium, shop, settings and other services have
+    /// an `AUTHENTICATION_FAILED` of their own, and a code from any service
+    /// other than TalkService or AuthService only fails that call. `getServerTime` goes through
+    /// this same path, so it ends the session if the session is over. At
+    /// most once per [`SESSION_CHECK_INTERVAL`]; the refused call waits for
+    /// the answer, so its caller sees the session as it is.
+    async fn check_session(&self, method: &str, path: &str) {
+        let now = crate::base::session_now();
+        let not_before = self.session_check_not_before.load(Ordering::Relaxed);
+        if now < not_before
+            || self
+                .session_check_not_before
+                .compare_exchange(
+                    not_before,
+                    now + SESSION_CHECK_INTERVAL.as_secs() as i64,
+                    Ordering::Relaxed,
+                    Ordering::Relaxed,
+                )
+                .is_err()
+        {
+            return;
+        }
+        tracing::info!(
+            method,
+            path,
+            "a logout name from another service; checking the session"
+        );
+        if let Err(e) = Box::pin(self.talk().get_server_time()).await {
+            tracing::info!("session check: {e}");
         }
     }
 
@@ -664,6 +699,9 @@ pub const REFRESH_MAX_ATTEMPTS: u32 = 5;
 
 /// Wait after a failed background refresh before the next one.
 pub const PROACTIVE_RETRY_AFTER: Duration = Duration::from_secs(60);
+
+/// Shortest time between two session checks (see `check_session`).
+pub const SESSION_CHECK_INTERVAL: Duration = Duration::from_secs(60);
 
 /// `RetryPolicy` defaults.
 const DEFAULT_REFRESH_RETRY: BackoffPolicy = BackoffPolicy {
