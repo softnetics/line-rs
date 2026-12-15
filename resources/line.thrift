@@ -67,7 +67,7 @@ enum ApplicationType {
     WINMETRO_RC = 193;
     WINMETRO_BETA = 194;
     WINMETRO_ALPHA = 195;
-    S40 = 200;
+    S40 = 208;
     S40_RC = 209;
     S40_BETA = 210;
     S40_ALPHA = 211;
@@ -148,6 +148,10 @@ enum ApplicationType {
     WEAROS_RC = 545;
     WEAROS_BETA = 546;
     WEAROS_ALPHA = 547;
+    VISIONOS = 560;
+    VISIONOS_RC = 561;
+    VISIONOS_BETA = 562;
+    VISIONOS_ALPHA = 563;
 }
 
 enum BotType {
@@ -392,6 +396,15 @@ enum ErrorCode {
     EXCEED_FOLLOWER_LIMIT = 123;
     INCOMPATIBLE_APP_TYPE = 124;
     NOT_PREMIUM = 125;
+    BITMAX_ACCOUNT_EXIST = 126;
+    MESSAGE_NOT_EDITABLE_TIMELIMIT = 128;
+    SCHEDULED_MESSAGE_TIMELIMIT = 129;
+    SCHEDULED_MESSAGE_SERVER_TIMESLOT_LIMIT = 130;
+    SCHEDULED_MESSAGE_USER_TOTAL_LIMIT = 131;
+    SCHEDULED_MESSAGE_USER_TIMESLOT_LIMIT = 132;
+    SCHEDULED_MESSAGE_UPDATE_TIMELIMIT = 133;
+    SCHEDULED_MESSAGE_RESCHEDULE_TIMELIMIT = 134;
+    NOT_LAB_ENABLED = 135;
 }
 
 enum Fg_a {
@@ -482,6 +495,8 @@ enum NZ0_EnumC12169g1 {
     WALLET = 101;
     ASSET = 201;
     SHOPPING = 301;
+    V4_TOP_AREA = 401;
+    MINI = 501;
 }
 
 enum NZ0_EnumC12170h {
@@ -696,6 +711,8 @@ enum Ob1_EnumC12664u {
     AUTHENTICATION_FAILED = 16897;
     INTERNAL_SERVER_ERROR = 20737;
     SERVICE_UNAVAILABLE = 20739;
+    USER_HAS_NO_VALID_SUBSCRIPTION = 16647;
+    USER_HAS_NO_PRODUCT_OWNERSHIP = 16648;
 }
 
 enum Ob1_EnumC12666u1 {
@@ -823,6 +840,7 @@ enum Ob1_a2 {
     NOT_ACCEPTED = 3;
     NOT_PURCHASED_U2I = 4;
     BUDDY = 5;
+    TREND = 6;
 }
 
 enum Ob1_c2 {
@@ -968,6 +986,24 @@ enum OpType {
     UPDATE_PROFILE_MAPPING = 150;
     DELETE_PROFILE_MAPPING = 151;
     NOTIFIED_DESTROY_NOTICENTER_PUSH = 152;
+    FORCE_KEY_BACKUP_HEADER_VALIDATION = 153;
+    NOTIFIED_GCS_REACTION = 154;
+    UPDATE_MESSAGE_REQUEST_BOX = 155;
+    NOTIFIED_UPDATE_MESSAGE_REQUEST_BOX = 156;
+    NOTIFIED_GCS_REFRESH_CONTENT = 157;
+    EDIT_MESSAGE = 158;
+    NOTIFIED_EDIT_MESSAGE = 159;
+    UPDATE_SERVICE_CHAT = 160;
+    MARK_SERVICE_CHAT_AS_READ = 161;
+    UPDATE_SERVICE_CHAT_NOTIFICATION_TEXT = 162;
+    ADD_SCHEDULED_MESSAGE = 163;
+    UPDATE_SCHEDULED_MESSAGE = 164;
+    DELETE_SCHEDULED_MESSAGE = 165;
+    E2EE_REENCRYPT_SCHEDULED_MESSAGE = 166;
+    SEND_FAILED_SCHEDULED_MESSAGE = 167;
+    SEND_SUCCEEDED_SCHEDULED_MESSAGE = 168;
+    LINE_AUTH_NOTIFICATION = 169;
+    NOTIFIED_GCS_CONSUMABLE_BADGE = 170;
 }
 
 enum P70_g {
@@ -1235,6 +1271,16 @@ enum Pb1_EnumC13209v5 {
     LYP_FONT = 47;
     TIMELINESTORY_OA = 48;
     TRAVEL = 49;
+    PORTALTAB_GNB_DOT = 50;
+    NEWS_ROW_TAB = 51;
+    GCS_REFRESH = 52;
+    GCS_REFRESH_ALL = 53;
+    ASSET_META_POPUP = 54;
+    AI_FRIENDS = 55;
+    COMMERCE_TW_TAB = 56;
+    PREMIUM_PRODUCT_DEFINITION = 57;
+    DATAMODE = 58;
+    GCS_CONSUMABLE_BADGE = 59;
 }
 
 enum Pb1_EnumC13221w3 {
@@ -1411,6 +1457,7 @@ enum Pb1_O2 {
     INVITATION_TICKET = 16;
     FAVORITE_TIMESTAMP = 32;
     CHAT_TYPE = 64;
+    PENALTY = 128;
 }
 
 enum Pb1_O6 {
@@ -1474,6 +1521,7 @@ enum Pb1_V7 {
     MANUAL_REPAIR = 6;
     INTERNAL = 7;
     USER_INITIATED = 8;
+    PREMIUM_BACKUP_RESTORE = 9;
 }
 
 enum Pb1_W2 {
@@ -1492,6 +1540,7 @@ enum Pb1_W3 {
     PERMANENTLY_LOCKED = 7;
     INVALID_PASSWORD = 8;
     MASTER_KEY_CONFLICT = 9;
+    KEY_BACKUP_HEADER_MISMATCH = 10;
 }
 
 enum Pb1_X1 {
@@ -1600,6 +1649,8 @@ enum Qj_EnumC13597n {
     NO_DESTINATION_URL = 8;
     SERVICE_ALREADY_TERMINATED = 9;
     SERVER_ERROR = 100;
+    ID_FEDERATION_REQUIRED = 10;
+    OS_NOT_SUPPORTED = 11;
 }
 
 enum Qj_EnumC13604v {
@@ -1791,6 +1842,47 @@ enum SettingsAttributeEx {
     HOME_NOTIFICATION_FAVORITE_FRIEND_UPDATE = 70;
     HOME_NOTIFICATION_GROUP_MEMBER_UPDATE = 71;
     HOME_NOTIFICATION_BIRTHDAY = 72;
+    AGREEMENT_PREMIUM_BACKUP_PREMIUM_TYPE = 91;
+    AGREEMENT_PDP = 92;
+    AGREEMENT_PREMIUM_ALBUM_PREMIUM_TYPE = 93;
+    HOME_NOTIFICATION_NOTE_NOTE_LIKE = 94;
+    HOME_NOTIFICATION_NOTE_COMMENT = 95;
+    HOME_NOTIFICATION_NOTE_COMMENT_LIKE = 96;
+    HOME_NOTIFICATION_NOTE_MENTION = 97;
+    AGREEMENT_IN_APP_PURCHASE = 98;
+    AGREEMENT_IN_APP_PURCHASE_VERSION = 99;
+    HOME_NOTIFICATION_ALBUM_LIKE = 100;
+    AGREEMENT_TRIGGER_MESSAGE = 101;
+    AGREEMENT_LYP_PREMIUM_UNSEND = 102;
+    AGREEMENT_LYP_PREMIUM_UNSEND_VERSION = 103;
+    AGREEMENT_LYP_PREMIUM_MESSAGE_EDIT = 104;
+    AGREEMENT_LYP_PREMIUM_MESSAGE_EDIT_VERSION = 105;
+    NOTIFICATION_NOTE_REACTION = 106;
+    NOTIFICATION_NOTE_COMMENT = 107;
+    NOTIFICATION_NOTE_COMMENT_LIKE = 108;
+    NOTIFICATION_NOTE_MENTION = 109;
+    NOTIFICATION_ALBUM_LIKE = 110;
+    PHONE_NUMBER_DELETE_ENABLE = 111;
+    AGREEMENT_LYP_PREMIUM_MESSAGE_SCHEDULING = 112;
+    AGREEMENT_LYP_PREMIUM_MESSAGE_SCHEDULING_VERSION = 113;
+    SECURITY_CARD_REQUIRED = 114;
+    AGREEMENT_LYP_PREMIUM_MESSAGE_SCHEDULING_PREMIUM_TYPE = 115;
+    LAB_MESSAGE_EDIT = 116;
+    LAB_FRIENDS_MANAGEMENT = 117;
+    AGREEMENT_LYP_PREMIUM_MUTE_MESSAGE = 118;
+    AGREEMENT_LYP_PREMIUM_MUTE_MESSAGE_VERSION = 119;
+    AGREEMENT_LYP_PREMIUM_MUTE_MESSAGE_PREMIUM_TYPE = 120;
+    LAB_MESSAGE_SCHEDULING = 121;
+    HOME_NOTIFICATION_FEED_OPERATION_PROMOTION = 122;
+    HOME_NOTIFICATION_FEED_OPERATION_TRENDING = 123;
+    HOME_NOTIFICATION_NOTICE_OPERATION_GENERAL = 124;
+    MANUAL_READ_RECEIPTS = 125;
+    AGREEMENT_LYP_PREMIUM_BACKUP_REGION = 126;
+    AGREEMENT_LYP_PREMIUM_MULTI_PROFILE_REGION = 128;
+    AGREEMENT_LYP_PREMIUM_UNSEND_REGION = 129;
+    AGREEMENT_LYP_PREMIUM_MESSAGE_EDIT_REGION = 130;
+    AGREEMENT_LYP_PREMIUM_MESSAGE_SCHEDULING_REGION = 131;
+    AGREEMENT_LYP_PREMIUM_MUTE_MESSAGE_REGION = 132;
 }
 
 enum SnsIdType {
@@ -1844,6 +1936,10 @@ enum SquareAttribute {
     JOIN_METHOD = 12;
     CHANNEL_ID = 13;
     SVC_TAGS = 14;
+    BENEFIT_KEYWORDS = 15;
+    SNEAK_PEEK_CONTENTS = 16;
+    EXPIRE_AT = 17;
+    PROVIDER = 18;
 }
 
 enum SquareAuthorityAttribute {
@@ -1876,6 +1972,8 @@ enum SquareMemberAttribute {
     MEMBERSHIP_STATE = 5;
     ROLE = 6;
     PREFERENCE = 7;
+    SELF_INTRODUCTION = 8;
+    SOCIAL_MEDIA_ACCOUNT_URLS = 9;
 }
 
 enum SquareMembershipState {
@@ -1887,6 +1985,8 @@ enum SquareMembershipState {
     BANNED = 6;
     DELETED = 7;
     JOIN_REQUEST_WITHDREW = 8;
+    JOIN_RESERVED = 9;
+    JOIN_RESERVATION_EXPIRED = 10;
 }
 
 enum StickerResourceType {
@@ -2119,6 +2219,8 @@ enum SquareEventType {
     NOTIFICATION_LIVE_TALK = 52;
     NOTIFICATION_THREAD_MESSAGE = 54;
     NOTIFICATION_THREAD_MESSAGE_REACTION = 55;
+    NOTIFIED_CREATE_SQUARE_SUBSCRIPTION = 61;
+    NOTIFIED_UPDATE_SQUARE_SUBSCRIPTION = 62;
 }
 
 enum AdScreen {
@@ -2230,6 +2332,8 @@ enum SquareChatMemberAttribute {
 enum SquareChatMembershipState {
     JOINED = 1;
     LEFT = 2;
+    JOIN_RESERVED = 3;
+    JOIN_RESERVATION_EXPIRED = 4;
 }
 
 enum SquareChatState {
@@ -2433,6 +2537,9 @@ enum fN0_F {
 enum fN0_G {
     APPLE = 1;
     GOOGLE = 2;
+    TRIAL = 3;
+    DOGFOOD = 4;
+    MUSIC = 5;
 }
 
 enum fN0_H {
@@ -2459,6 +2566,7 @@ enum fN0_p {
     LINE_APPLE = 9;
     LINE_GOOGLE = 10;
     YAHOO_WALLET = 11;
+    LINE_MUSIC = 12;
 }
 
 enum fN0_q {
@@ -2549,6 +2657,7 @@ enum jf_EnumC27712a {
     DOES_NOT_RESPOND = 2;
     RESPOND_MANUALLY = 3;
     RESPOND_AUTOMATICALLY = 4;
+    RESPOND_WITH_AI_CHATBOT = 5;
 }
 
 enum jf_EnumC27717f {
@@ -2573,6 +2682,7 @@ enum kf_o {
 enum kf_p {
     RICHMENU = 0;
     TALK_ROOM = 1;
+    SERVICE_MENU_BAR = 2;
 }
 
 enum kf_r {
@@ -2643,6 +2753,7 @@ enum og_EnumC32671l {
     NOT_FOUND = 5;
     INTERNAL_ERROR = 20;
     MAINTENANCE_ERROR = 33;
+    USER_IS_BANNED = 6;
 }
 
 enum og_G {
@@ -2658,6 +2769,7 @@ enum og_I {
     ALREADY_JOINED = 3;
     NOT_SUPPORTED_LINE_VERSION = 4;
     BOT_USER_REGION_IS_NOT_MATCH = 5;
+    USER_IS_BANNED = 6;
 }
 
 enum q80_EnumC33651c {
@@ -3213,6 +3325,7 @@ struct AD {
     1: string body;
     2: Priority priority;
     3: string lossUrl;
+    4: bool clickToRefresh;
 }
 
 struct AR0_o {
@@ -3670,6 +3783,7 @@ struct BannerRequest {
     2: Uf_C14856C trigger;
     3: AdRequest ad;
     4: ContentRequest content;
+    5: i32 subTab;
 }
 
 struct BannerResponse {
@@ -3707,6 +3821,7 @@ struct BeaconLayerInfoAndActions {
     5: list<qm_C34110c> showOrConditions;
     6: list<list<_any>> showConditions;
     7: i64 timeToHide;
+    8: bool showAdLabel;
 }
 
 struct BeaconQueryResponse {
@@ -3731,6 +3846,8 @@ struct BeaconQueryResponse {
     21: string deviceDisplayName;
     22: string botMid;
     23: bool pop;
+    24: string botDisplayName;
+    25: string botLegalCountryCode;
 }
 
 struct BeaconTouchActions {
@@ -3851,6 +3968,9 @@ struct BuddyDetail {
     36: bool voomEnabled;
     37: BuddyCautionNoticeFromCMS buddyCautionNoticeFromCMS;
     38: string region;
+    40: i32 brandType;
+    41: i32 verifiedIconType;
+    42: bool lineWorks;
 }
 
 struct BuddyDetailWithPersonal {
@@ -4079,6 +4199,7 @@ struct Candidate {
 struct Category {
     1: i32 id;
     2: string name;
+    3: string iconObsHash;
 }
 
 struct CategoryName {
@@ -4465,6 +4586,8 @@ struct Contact {
     47: bool nftProfile;
     48: Pb1_N6 pictureSource;
     49: string profileId;
+    50: bool premiumBlocked;
+    51: bool hiddenFromList;
 }
 
 struct ContactCalendarEvent {
@@ -4510,6 +4633,7 @@ struct Content {
     11: bool muteSupported;
     12: bool voteSupported;
     13: Priority priority;
+    14: bool clickToRefresh;
 }
 
 struct ContentRequest {
@@ -4641,6 +4765,7 @@ struct DataRetention {
     3: fN0_EnumC24466B productType;
     4: bool inDataRetention;
     5: i64 dataRetentionEndTime;
+    6: string productTier;
 }
 
 struct DataUserBot {
@@ -4976,6 +5101,8 @@ struct FindSquareByEmidResponse {
     4: SquareStatus squareStatus;
     5: SquareFeatureSet squareFeatureSet;
     6: NoteStatus noteStatus;
+    8: bool freeTrialEligible;
+    9: SquareMember paidSquareAdmin;
 }
 
 struct FindSquareByInvitationTicketRequest {
@@ -5006,6 +5133,8 @@ struct FindSquareByInvitationTicketV2Response {
     6: NoteStatus noteStatus;
     7: SquareChat chat;
     8: SquareChatStatusWithoutMessage chatStatus;
+    10: bool freeTrialEligible;
+    11: SquareMember paidSquareAdmin;
 }
 
 struct FollowBuddyDetail {
@@ -5033,6 +5162,8 @@ struct FontMeta {
     5: FileMeta font;
     6: FileMeta fontSubset;
     7: i64 expiresAtMillis;
+    8: bool isSeasonal;
+    9: i64 newUntil;
 }
 
 struct ForceEndLiveTalkRequest {
@@ -5150,7 +5281,8 @@ struct GetAttestationChallengeResponse {
 }
 
 struct GetBalanceResponse {
-    1: Balance balance;
+    1: Balance linePoints;
+    2: Balance unlinkedPayPayPoints;
 }
 
 struct GetBalanceSummaryResponseV2 {
@@ -5211,6 +5343,7 @@ struct GetCallStatusResponse {
 
 struct GetCampaignRequest {
     1: string campaignType;
+    2: NZ0_EnumC12169g1 tabIdentifier;
 }
 
 struct GetCampaignResponse {
@@ -5876,6 +6009,7 @@ struct GetPremiumStatusResponse {
     17: bool invitedByFriend;
     18: list<i32> canceledProviders;
     19: i64 nextPaymentTime;
+    20: string productTier;
 }
 
 struct GetPreviousMessagesV2Request {
@@ -5884,6 +6018,7 @@ struct GetPreviousMessagesV2Request {
     3: i32 messagesCount;
     4: bool withReadCount;
     5: bool receivedOnly;
+    6: i64 lastOpRevision;
 }
 
 struct GetProductLatestVersionForUserRequest {
@@ -6232,6 +6367,7 @@ struct GetSquareResponse {
     5: SquareFeatureSet squareFeatureSet;
     6: NoteStatus noteStatus;
     7: SquareExtraInfo extraInfo;
+    8: SquareMember paidSquareAdmin;
 }
 
 struct GetSquareStatusRequest {
@@ -6369,6 +6505,7 @@ struct GetTotalCoinBalanceResponse {
     3: string freeCoinBalance;
     4: string rewardCoinBalance;
     5: string expectedAutoExchangedCoinBalance;
+    6: i32 pointType;
 }
 
 struct GetUserCollectionsRequest {
@@ -6468,6 +6605,7 @@ struct GroupExtra {
     6: bool addFriendDisabled;
     7: bool ticketDisabled;
     8: bool autoName;
+    9: bool penalized;
 }
 
 struct HeaderContent {
@@ -7072,6 +7210,7 @@ struct LiffChatContext {
 struct LiffDeviceSetting {
     1: bool videoAutoPlayAllowed;
     2: LiffAdvertisingId advertisingId;
+    3: bool inAppPurchaseAvailable;
 }
 
 struct LiffErrorConsentRequired {
@@ -7125,6 +7264,12 @@ struct LiffView {
     30: bool skipWebRTCPermissionPopupAllowed;
     31: bool useGmaSdkAllowed;
     32: bool useMinimizeButtonAllowed;
+    33: bool singleTabOnly;
+    34: bool useFavoriteAllowed;
+    35: bool discoverMiniAllowed;
+    36: bool favoriteNudgeAllowed;
+    37: bool goToTopDisabled;
+    38: bool nativeUiSafeAreaAllowed;
 }
 
 struct LiffViewRequest {
@@ -7135,6 +7280,8 @@ struct LiffViewRequest {
     5: string msit;
     6: bool subsequentLiff;
     7: string domain;
+    8: string interWindowSession;
+    9: string requestedUrl;
 }
 
 struct LiffViewResponse {
@@ -7160,6 +7307,22 @@ struct LiffViewResponse {
     20: bool addToHomeV2LineSchemeAllowed;
     21: Qj_C13602t fido;
     22: bool omitLiffReferrer;
+    23: string providerSessionId;
+    24: string interWindowSession;
+    25: bool verifiedMiniApp;
+    26: bool inAppPurchaseAllowed;
+    27: string inappropriateLiffReportUrl;
+    28: bool browserVisibilityNotificationAllowed;
+    29: bool providerSessionIdSendingAllowed;
+    30: bool screenRecordingStateNotificationAllowed;
+    31: bool callStateNotificationAllowed;
+    32: bool calendarReadAllowed;
+    33: bool lineCalendarWriteAllowed;
+    34: bool acaPaymentPreferred;
+    35: bool ageVerificationRequired;
+    36: string uniqueId;
+    37: bool miniHistoryPageAllowed;
+    39: i32 requiredMinimumAge;
 }
 
 struct LiffViewWithoutUserContextRequest {
@@ -7560,6 +7723,8 @@ struct MyDashboardMessageIcon {
     1: string walletTabIconUrl;
     2: string assetTabIconUrl;
     3: string iconAltText;
+    4: string greenThemeIconUrl;
+    5: string whiteThemeIconUrl;
 }
 
 struct NZ0_C12150a0 {
@@ -8456,6 +8621,8 @@ struct ProductDetail {
     106: bool ableToBeGivenAsPresent;
     107: bool madeWithStickerMaker;
     108: string customDownloadButtonLabel;
+    109: bool generatedByAI;
+    110: i32 usageState;
 }
 
 struct ProductList {
@@ -8478,6 +8645,25 @@ struct ProductListByAuthorRequest {
 
 struct ProductSearchSummary {
     
+    1: string id;
+    2: i32 type;
+    3: string name;
+    4: string author;
+    6: i64 version;
+    7: bool newFlag;
+    8: i32 priceTier;
+    9: string priceInLineCoin;
+    11: i32 subType;
+    12: bool onSale;
+    13: bool availableForPresent;
+    14: bool availableForPurchase;
+    15: i32 validDays;
+    16: string authorId;
+    17: bool bargainFlag;
+    18: string copyright;
+    19: i32 availability;
+    20: string interactionEventParameter;
+    22: i64 periodEnd;
 }
 
 struct ProductSubscriptionProperty {
@@ -8580,6 +8766,7 @@ struct PromotionBuddyDetail {
     4: string pictureUrl;
     5: string statusMessage;
     6: Ob1_EnumC12641m brandType;
+    7: string region;
 }
 
 struct PromotionBuddyInfo {
@@ -8611,6 +8798,7 @@ struct Provider {
     1: string id;
     2: string name;
     3: string providerPageUrl;
+    4: i32 providerType;
 }
 
 struct PublicKeyCredentialCreationOptions {
@@ -8667,7 +8855,7 @@ struct PurchaseOrder {
     2: string productId;
     5: string recipientMid;
     11: Price price;
-    12: bool enableLinePointAutoExchange;
+    12: bool enablePointAutoExchange;
     21: Locale locale;
     31: map<string, string> presentAttributes;
 }
@@ -9597,6 +9785,48 @@ struct Settings {
     118: i64 agreementOaAiAssistantVersion;
     119: i64 agreementLypPremiumMultiProfile;
     120: i64 agreementLypPremiumMultiProfileVersion;
+    121: string agreementPremiumBackupPremiumType;
+    122: i64 agreementPdp;
+    123: string agreementPremiumAlbumPremiumType;
+    124: bool homeNotificationNoteNoteLike;
+    125: bool homeNotificationNoteComment;
+    126: bool homeNotificationNoteCommentLike;
+    127: bool homeNotificationNoteMention;
+    128: i64 agreementInAppPurchase;
+    129: i64 agreementInAppPurchaseVersion;
+    130: bool homeNotificationAlbumLike;
+    131: i64 agreementTriggerMessage;
+    132: i64 agreementLypPremiumUnsend;
+    133: i64 agreementLypPremiumUnsendVersion;
+    134: i64 agreementLypPremiumMessageEdit;
+    135: i64 agreementLypPremiumMessageEditVersion;
+    136: bool notificationNoteReaction;
+    137: bool notificationNoteComment;
+    138: bool notificationNoteCommentLike;
+    139: bool notificationNoteMention;
+    140: bool notificationAlbumLike;
+    141: bool phoneNumberDeleteEnable;
+    142: bool securityCardRequired;
+    143: bool labMessageEdit;
+    144: i64 agreementLypPremiumMessageScheduling;
+    145: i64 agreementLypPremiumMessageSchedulingVersion;
+    146: string agreementLypPremiumMessageSchedulingPremiumType;
+    147: bool labPremiumFriendsManagement;
+    148: i64 agreementLypPremiumMuteMessage;
+    149: i64 agreementLypPremiumMuteMessageVersion;
+    150: string agreementLypPremiumMuteMessagePremiumType;
+    151: bool labMessageScheduling;
+    152: bool homeNotificationFeedOperationPromotion;
+    153: bool homeNotificationFeedOperationTrending;
+    154: bool homeNotificationNoticeOperationGeneral;
+    155: bool manualReadReceipts;
+    156: string agreementLypPremiumBackupRegion;
+    157: string agreementLypPremiumAlbumRegion;
+    158: string agreementLypPremiumMultiProfileRegion;
+    159: string agreementLypPremiumUnsendRegion;
+    160: string agreementLypPremiumMessageEditRegion;
+    161: string agreementLypPremiumMessageSchedulingRegion;
+    162: string agreementLypPremiumMuteMessageRegion;
 }
 
 struct ShareTargetPickerResultRequest {
@@ -9696,6 +9926,8 @@ struct Square {
     15: BooleanState adultOnly;
     16: list<string> svcTags;
     17: i64 createdAt;
+    18: bool paidSquare;
+    21: i64 expireAt;
 }
 
 struct SquareAuthority {
@@ -10217,6 +10449,7 @@ struct SquareMember {
     10: SquarePreference preference;
     11: string joinMessage;
     12: i64 createdAt;
+    13: string selfIntroduction;
 }
 
 struct SquareMemberRelation {
@@ -10461,6 +10694,8 @@ struct SubLiffView {
     5: Qj_h0 closeButtonPosition;
     6: string closeButtonLabel;
     7: bool skipWebRTCPermissionPopupAllowed;
+    8: Provider provider;
+    9: bool hideCloseButton;
 }
 
 struct SubTab {
@@ -10666,6 +10901,7 @@ struct TargetProfileDetail {
     8: Pb1_N6 pictureSource;
     9: string pictureStatus;
     10: string profileId;
+    11: bool hiddenFromList;
 }
 
 struct TermsAgreementExtraInfo {
@@ -10696,6 +10932,7 @@ struct ThaiBankBalanceInfo {
 struct ThemeProperty {
     1: string thumbnailUrl;
     2: Ob1_c2 themeResourceType;
+    3: i32 liquidGlassSupport;
 }
 
 struct ThemeSummary {
@@ -10999,6 +11236,7 @@ struct UsePhotoboothTicketResponse {
 
 struct UserBlockDetail {
     3: bool deletedFromBlockList;
+    4: bool premiumBlocked;
 }
 
 struct UserDevice {
@@ -15927,6 +16165,7 @@ struct reportLocation_args {
     4: i64 measuredAt;
     6: i64 clientCurrentTimestamp;
     7: LocationDebugInfo debugInfo;
+    8: i32 appState;
 }
 
 struct reportLocation_result {
@@ -16979,9 +17218,14 @@ struct GetMessageEditNoticeRequest {
 }
 // derived from static RE of LINE macOS 26.5.0; unverified against live server
 // field names (editableCount, editableUntilTime) inferred; ids/types verified
+enum MessageEditNoticeReason {
+    NONE = 0;
+    NOT_SUPPORTED_MEMBER_IN_CHAT = 1;
+}
+
 struct GetMessageEditNoticeResponse {
-    1: i32 editableCount;
-    2: i64 editableUntilTime;
+    1: MessageEditNoticeReason noticeReason;
+    2: i64 expiredTimeMillis;
 }
 
 // derived from static RE of LINE macOS 26.5.0; unverified against live server

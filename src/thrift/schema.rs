@@ -343,6 +343,26 @@ mod tests {
     use super::*;
 
     #[test]
+    fn newer_codes_and_operations_have_names() {
+        let s = Schema::line();
+        let name = |e: &str, v: i32| match s.resolve(e) {
+            Some(Named::Enum(def)) => def.name_of(v).map(str::to_string),
+            _ => None,
+        };
+        assert_eq!(
+            name("ErrorCode", 128).as_deref(),
+            Some("MESSAGE_NOT_EDITABLE_TIMELIMIT")
+        );
+        assert_eq!(name("OpType", 158).as_deref(), Some("EDIT_MESSAGE"));
+        assert_eq!(
+            name("OpType", 163).as_deref(),
+            Some("ADD_SCHEDULED_MESSAGE")
+        );
+        let contact = s.get_struct("Contact").unwrap();
+        assert_eq!(contact.field_by_id(51).unwrap().name, "hiddenFromList");
+    }
+
+    #[test]
     fn every_definition_has_one_name() {
         // A second definition would silently replace the first: a method
         // several services share gets one `<Service>_<method>_*` each.
