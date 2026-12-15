@@ -131,7 +131,7 @@ rather than its text, which can change:
 
 | Helper | True when | What an app usually does |
 |---|---|---|
-| `is_auth_dead()` | `AUTHENTICATION_FAILED`, `NOT_AUTHORIZED_DEVICE` (from TalkService or AuthService only), `NOT_AVAILABLE_USER`, a logout reason (`V3_TOKEN_CLIENT_LOGGED_OUT`, ...), a token refresh refused with `INVALID_REQUEST`, or the client was logged out | Show the login screen |
+| `is_auth_dead()` | From TalkService or AuthService: `AUTHENTICATION_FAILED`, `NOT_AUTHORIZED_DEVICE`, `NOT_AVAILABLE_USER` or a logout reason (`V3_TOKEN_CLIENT_LOGGED_OUT`, ...). Also a token refresh refused with `INVALID_REQUEST`, or the client was logged out | Show the login screen |
 | `is_network()` / `is_timeout()` | No connection, a timeout, or a dropped connection (found anywhere in the source chain) | Retry later, show "offline" |
 | `is_e2ee()` | An `E2EE_*` or `REFRESH_MEDIA_FLOW` code, a decrypt or self-check failure, missing keys | Explain Letter Sealing, suggest logging in again |
 | `is_rate_limited()` | HTTP 429, `EXCESSIVE_ACCESS`, `CONGESTION_CONTROL`, `ABUSE_BLOCK`, ... | Back off |
@@ -178,6 +178,9 @@ Session handling:
   handles.
 - Recognizes more logout reasons (`V3_TOKEN_CLIENT_LOGGED_OUT` and others,
   not only `NOT_AUTHORIZED_DEVICE`) and emits `ClientEvent::KickedOut`.
+  When another service (RelationService, premium, shop, ...) answers with
+  one of these names, it asks TalkService whether the session is over
+  before ending it.
 - Fails over to the `legy-backup` host when a connection fails, and can go
   through an HTTP or SOCKS proxy.
 - Logs in with a phone number and password.

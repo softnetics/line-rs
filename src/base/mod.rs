@@ -238,6 +238,7 @@ impl ClientBuilder {
             refresh_lock: Mutex::new(()),
             refresh_running: AtomicBool::new(false),
             refresh_not_before: AtomicI64::new(0),
+            session_check_not_before: AtomicI64::new(0),
             e2ee: E2eeState::default(),
             obs_state: Default::default(),
             sync: Mutex::new(SyncData::default()),
@@ -285,6 +286,8 @@ pub struct Inner {
     pub(crate) refresh_running: AtomicBool,
     /// No proactive refresh before this Unix time (after a failed one).
     pub(crate) refresh_not_before: AtomicI64,
+    /// No session check before this Unix time (after the last one).
+    pub(crate) session_check_not_before: AtomicI64,
     pub(crate) e2ee: E2eeState,
     /// OBS access token and per-chat media flows.
     pub(crate) obs_state: crate::obs::ObsState,
@@ -421,6 +424,12 @@ impl BaseClient {
     /// codes for secondary devices when this client is one).
     pub fn logout_reason(&self, e: &Error) -> Option<LogoutReason> {
         LogoutReason::from_error_for(e, session::is_secondary_device(self.device))
+    }
+
+    /// The logout reason `e` names, even from a service whose answer alone
+    /// does not end the session ([`LogoutReason::named_by`]).
+    pub(crate) fn logout_named_by(&self, e: &Error) -> Option<LogoutReason> {
+        LogoutReason::named_by(e, session::is_secondary_device(self.device))
     }
 
     /// Host requests currently go to (primary or a backup after failover).

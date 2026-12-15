@@ -468,25 +468,34 @@ async fn kicked_out_session_stops_the_client() {
     assert_eq!(seen.lock().unwrap().len(), 1);
 }
 
+fn server_time_reply() -> Reply {
+    reply("getServerTime", vec![(0, TValue::I64(1_700_000_000_000))])
+}
+
+/// TalkException { code: NOT_AUTHORIZED_DEVICE (8) } with no reason.
+fn not_authorized_device(method: &str) -> Reply {
+    reply(method, vec![(1, TValue::Struct(vec![(1, TValue::I32(8))]))])
+}
+
+async fn find_contact(c: &BaseClient) -> Result<Value> {
+    c.relation()
+        .find_contact_by_search_id_or_ticket_v3("@someone")
+        .await
+}
+
 #[tokio::test]
-async fn not_authorized_device_from_relation_keeps_the_session() {
-    // TalkException { code: NOT_AUTHORIZED_DEVICE (8) } with no reason,
-    // from RelationService, then a working TalkService call.
+async fn not_authorized_device_from_relation_keeps_a_working_session() {
+    // A NOT_AUTHORIZED_DEVICE from RelationService; TalkService says the
+    // session works.
     let (endpoint, seen) = serve(vec![
-        reply(
-            "findContactBySearchIdOrTicketV3",
-            vec![(1, TValue::Struct(vec![(1, TValue::I32(8))]))],
-        ),
+        not_authorized_device("findContactBySearchIdOrTicketV3"),
+        server_time_reply(),
         profile_reply(),
     ])
     .await;
     let c = client(&endpoint, Arc::new(MemoryStorage::new()));
     let mut events = c.subscribe();
-    let err = c
-        .relation()
-        .find_contact_by_search_id_or_ticket_v3("@someone")
-        .await
-        .unwrap_err();
+    let err = find_contact(&c).await.unwrap_err();
     assert_eq!(err.code(), Some("NOT_AUTHORIZED_DEVICE"));
     assert!(!err.is_auth_dead());
     assert_eq!(c.kicked_out(), None);
@@ -495,7 +504,81 @@ async fn not_authorized_device_from_relation_keeps_the_session() {
     assert!(events.try_recv().is_err());
 
     get_profile(&c).await.unwrap();
-    assert_eq!(seen.lock().unwrap().len(), 2);
+    let methods: Vec<_> = seen
+        .lock()
+        .unwrap()
+        .iter()
+        .map(|s| s.method.clone())
+        .collect();
+    assert_eq!(
+        methods,
+        [
+            "findContactBySearchIdOrTicketV3",
+            "getServerTime",
+            "getProfile"
+        ]
+    );
+}
+
+#[tokio::test]
+async fn not_authorized_device_from_relation_ends_a_dead_session() {
+    // TalkService confirms: the session is over.
+    let (endpoint, _seen) = serve(vec![
+        not_authorized_device("findContactBySearchIdOrTicketV3"),
+        not_authorized_device("getServerTime"),
+    ])
+    .await;
+    let c = client(&endpoint, Arc::new(MemoryStorage::new()));
+    let err = find_contact(&c).await.unwrap_err();
+    assert_eq!(err.code(), Some("NOT_AUTHORIZED_DEVICE"));
+    assert_eq!(c.kicked_out(), Some(LogoutReason::NotAuthorizedDevice));
+    assert!(c.is_disabled());
+    assert_eq!(c.auth_token(), None);
+}
+
+#[tokio::test]
+async fn the_session_is_checked_at_most_once_a_minute() {
+    let (endpoint, seen) = serve(vec![
+        not_authorized_device("findContactBySearchIdOrTicketV3"),
+        server_time_reply(),
+        not_authorized_device("findContactBySearchIdOrTicketV3"),
+    ])
+    .await;
+    let c = client(&endpoint, Arc::new(MemoryStorage::new()));
+    find_contact(&c).await.unwrap_err();
+    find_contact(&c).await.unwrap_err();
+    assert_eq!(seen.lock().unwrap().len(), 3);
+    assert_eq!(c.kicked_out(), None);
+}
+
+#[tokio::test]
+async fn premium_authentication_failed_keeps_the_session() {
+    // PremiumException { code: AUTHENTICATION_FAILED (16645) }: premium's
+    // own code, not TalkService's.
+    let path = "/EXT/line-premium/common/thrift/line-premium-status";
+    let (endpoint, seen) = serve(vec![
+        reply(
+            "getLinePremiumStatus",
+            vec![(1, TValue::Struct(vec![(1, TValue::I32(16645))]))],
+        ),
+        server_time_reply(),
+    ])
+    .await;
+    let c = client(&endpoint, Arc::new(MemoryStorage::new()));
+    let err = c
+        .call(
+            "getLinePremiumStatus",
+            crate::tv!({"req": {}}),
+            path,
+            Protocol::Compact,
+        )
+        .await
+        .unwrap_err();
+    assert_eq!(err.code(), Some("AUTHENTICATION_FAILED"));
+    assert!(!err.is_auth_dead());
+    assert_eq!(c.kicked_out(), None);
+    assert!(!c.is_disabled());
+    assert_eq!(seen.lock().unwrap()[1].method, "getServerTime");
 }
 
 #[tokio::test]
